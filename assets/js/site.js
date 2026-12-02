@@ -455,6 +455,38 @@
     window.addEventListener('scroll', () => { rect = null; }, { passive: true });
   }
 
+
+  /* ─── Draggable hero pills ───────────────────────────────── */
+  function initPills() {
+    let z = 21;
+    $$('.pile .pill').forEach((pill) => {
+      let sx = 0, sy = 0, bx = 0, by = 0, id = null;
+      pill.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        id = e.pointerId;
+        try { pill.setPointerCapture(id); } catch (_) {}
+        pill.style.animation = 'none';
+        sx = e.clientX; sy = e.clientY;
+        bx = parseFloat(pill.style.getPropertyValue('--dx')) || 0;
+        by = parseFloat(pill.style.getPropertyValue('--dy')) || 0;
+        pill.style.zIndex = ++z;
+        pill.classList.add('is-dragging');
+      });
+      pill.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== id) return;
+        pill.style.setProperty('--dx', bx + e.clientX - sx + 'px');
+        pill.style.setProperty('--dy', by + e.clientY - sy + 'px');
+      });
+      const end = (e) => {
+        if (e.pointerId !== id) return;
+        id = null;
+        pill.classList.remove('is-dragging');
+      };
+      pill.addEventListener('pointerup', end);
+      pill.addEventListener('pointercancel', end);
+    });
+  }
+
   /* ─── Misc ────────────────────────────────────────────────── */
   function initYear() {
     $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -468,6 +500,7 @@
     initBand();
     initClothesline();
     initSpotlight();
+    initPills();
     initModals();
     initHire();
     initProjects();
