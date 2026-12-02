@@ -4,1754 +4,569 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SwizzZ – Creative Designer &amp; Visual Storyteller</title>
+  <title>Suganesh (SwizzZ) – Graphic &amp; Brand Designer, Vellore</title>
   <meta name="description"
-    content="Award-winning graphic and creative designer crafting immersive brand identities, digital campaigns, and cinematic visual experiences. Available for global projects." />
+    content="Suganesh (SwizzZ) is a graphic designer from Vellore crafting brand identities, social media creatives, YouTube thumbnails, packaging and UI designs that get noticed." />
   <meta name="keywords"
-    content="graphic designer, creative designer, brand identity, UI UX, motion design, visual designer, portfolio" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="SwizzZ – Creative Designer" />
-  <meta property="og:description"
-    content="Crafting immersive brand identities, digital campaigns, and cinematic visual experiences." />
+    content="graphic designer, brand identity, social media design, YouTube thumbnails, packaging design, UI UX, Vellore, portfolio" />
+  <meta property="og:title" content="Suganesh (SwizzZ) – Graphic &amp; Brand Designer" />
+  <meta property="og:description" content="Brand identities, social media creatives, thumbnails and packaging that make people stop scrolling." />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#EDFC5F" />
 
-  <!-- Fonts -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="assets/fonts/articulat-cf-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/awesome-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-
-  <!-- Clash Display (self-hosted via font-face trick with a CDN) -->
-  <style>
-    @import url('https://api.fontshare.com/v2/css?f[]=clash-display@700,600,500,400&display=swap');
-  </style>
-
-  <style>
-    html,
-    body {
-      background-color: #070707 !important;
-    }
-  </style>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css?v=1" />
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23070707'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='%23FF7A00' font-size='36' font-weight='900'>A</text></svg>" />
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23EDFC5F'/><rect x='10' y='22' width='44' height='22' rx='11' fill='%23FF5847'/><circle cx='21' cy='33' r='7' fill='%23fff'/></svg>" />
 </head>
 
 <body>
+  <a class="sr-only" href="#main">Skip to content</a>
 
-  <!-- Page Transition Overlay -->
-  <div id="page-transition" class="active" aria-hidden="true">
-    <div class="transition-sweep"></div>
-  </div>
-
-  <!-- ───────────────────────────────────────────
-       SCROLL PROGRESS
-  ─────────────────────────────────────────── -->
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- ───────────────────────────────────────────
-       CUSTOM CURSOR
-  ─────────────────────────────────────────── -->
-  <div id="cursor-dot" aria-hidden="true"></div>
-  <div id="cursor-ring" aria-hidden="true"></div>
-  <div id="cursor-label" aria-hidden="true">VIEW</div>
-
-  <canvas id="hologram-canvas" aria-hidden="true"></canvas>
-
-  <!-- ───────────────────────────────────────────
-       PRELOADER
-  ─────────────────────────────────────────── -->
-  <div id="preloader" aria-hidden="true" role="status">
-    <div class="pre-noise"></div>
-    <div class="pre-glow"></div>
-
-    <p class="pre-logo">
-      <span class="word">
-        <span>S</span><span>w</span><span>i</span><span>z</span><span>z</span><span>Z</span>
-      </span>
-    </p>
-
-    <p class="pre-tagline">Creative Designer &amp; Visual Storyteller</p>
-
-    <div class="pre-bar-wrap">
-      <div class="pre-bar-track">
-        <div class="pre-bar-fill"></div>
-      </div>
-      <p class="pre-counter" style="text-align:right;margin-top:12px;">0%</p>
-    </div>
-
-    <!-- wipe panels -->
-    <div class="pre-panels">
-      <div class="pre-panel"></div>
-      <div class="pre-panel"></div>
-      <div class="pre-panel"></div>
-      <div class="pre-panel"></div>
-      <div class="pre-panel"></div>
-    </div>
-  </div>
-
-  <!-- ───────────────────────────────────────────
-       PROJECT OVERLAY / LIGHTBOX
-  ─────────────────────────────────────────── -->
-  <div id="project-overlay" role="dialog" aria-modal="true" aria-label="Project Detail">
-    <div class="overlay-lens"></div>
-    <div class="overlay-content">
-      <!-- Populated dynamically -->
-    </div>
-  </div>
-
-  <!-- ───────────────────────────────────────────
-       NAVIGATION
-  ─────────────────────────────────────────── -->
-  <header>
-    <nav id="navbar" role="navigation" aria-label="Main Navigation">
-      <a href="#hero" class="nav-logo" aria-label="SwizzZ Home">
-        SwizzZ<span class="dot">.</span>
-      </a>
-
-      <ul class="nav-links" role="list">
-        <li><a href="#projects">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#testimonials">Reviews</a></li>
-      </ul>
-
-
-
-      <!-- PREMIUM 3-LINE MENU -->
-
-      <div class="menu-wrap">
-
-        <button class="nav-menu-btn" id="navMenu" aria-label="Menu">
-          <span></span>
-          <span></span>
-          <span></span>
+  <!-- @header-start -->
+  <header class="site-header" id="site-header">
+    <div class="nav-pill">
+      <div class="nav-row">
+        <a href="#top" class="logo" aria-label="SwizzZ home"><span class="mark" aria-hidden="true"></span><span>SwizzZ<span class="dot">.</span></span></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#toolkit">Toolkit</a>
+          <a href="#reviews">Reviews</a>
+        </nav>
+        <button type="button" class="btn btn-dark btn-sm nav-cta" data-open-hire>
+          Hire Me
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
         </button>
-
-        <div class="floating-menu" id="floatingMenu">
-
-          <a href="#home" class="menu-item">
-            <span>HOME</span>
-            <span class="arrow">↗</span>
-          </a>
-
-          <a href="#about" class="menu-item">
-            <span>ABOUT</span>
-            <span class="arrow">↗</span>
-          </a>
-
-          <a href="#services" class="menu-item">
-            <span>SERVICES</span>
-            <span class="arrow">↗</span>
-          </a>
-
-          <a href="#projects" class="menu-item">
-            <span>WORKS</span>
-            <span class="arrow">↗</span>
-          </a>
-
-          <a href="#contact" class="menu-item hire-btn">
-            <span>HIRE ME</span>
-            <span class="arrow">↗</span>
-          </a>
-
-        </div>
-
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
       </div>
-
-      <style>
-        .menu-wrap {
-          position: relative;
-          display: flex;
-          justify-content: flex-end;
-        }
-
-        .nav-menu-btn {
-          width: 32px;
-          height: 32px;
-          background: none;
-          border: none;
-          cursor: pointer;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          gap: 4px;
-          padding: 0;
-          z-index: 9999;
-        }
-
-        .nav-menu-btn span {
-          width: 18px;
-          height: 1.5px;
-          background: #ff7a00;
-          border-radius: 999px;
-          transition: .35s ease;
-        }
-
-        .nav-menu-btn.active span:nth-child(1) {
-          transform: translateY(5.5px) rotate(45deg);
-        }
-
-        .nav-menu-btn.active span:nth-child(2) {
-          opacity: 0;
-        }
-
-        .nav-menu-btn.active span:nth-child(3) {
-          transform: translateY(-5.5px) rotate(-45deg);
-        }
-
-        .floating-menu {
-          position: absolute;
-          top: 45px;
-          right: 0;
-
-          width: 220px;
-
-          padding: 14px;
-
-          border-radius: 22px;
-
-          background: rgba(10, 10, 10, .88);
-
-          backdrop-filter: blur(20px);
-
-          border: 1px solid rgba(255, 122, 0, .15);
-
-          box-shadow:
-            0 15px 40px rgba(0, 0, 0, .45),
-            0 0 25px rgba(255, 122, 0, .08);
-
-          opacity: 0;
-          visibility: hidden;
-
-          transform:
-            translateY(-10px) scale(.95);
-
-          transition: .35s ease;
-        }
-
-        .floating-menu.active {
-          opacity: 1;
-          visibility: visible;
-          transform:
-            translateY(0) scale(1);
-        }
-
-        .menu-item {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-
-          padding: 13px 15px;
-
-          border-radius: 14px;
-
-          color: #fff;
-          text-decoration: none;
-
-          font-size: .85rem;
-          font-weight: 600;
-
-          transition: .3s ease;
-
-          margin-bottom: 6px;
-        }
-
-        .menu-item:last-child {
-          margin-bottom: 0;
-        }
-
-        .menu-item:hover {
-          background: rgba(255, 122, 0, .08);
-          color: #ff7a00;
-          transform: translateX(4px);
-        }
-
-        .arrow {
-          opacity: 0;
-          transition: .3s ease;
-        }
-
-        .menu-item:hover .arrow {
-          opacity: 1;
-        }
-
-        .hire-btn {
-          background:
-            linear-gradient(135deg,
-              rgba(255, 122, 0, .22),
-              rgba(255, 122, 0, .08));
-
-          border: 1px solid rgba(255, 122, 0, .18);
-        }
-
-        .hire-btn:hover {
-          background:
-            linear-gradient(135deg,
-              rgba(255, 122, 0, .35),
-              rgba(255, 122, 0, .15));
-        }
-      </style>
-
-      <script>
-
-        const menuBtn =
-          document.getElementById("navMenu");
-
-        const menu =
-          document.getElementById("floatingMenu");
-
-        menuBtn.addEventListener("click", () => {
-
-          menuBtn.classList.toggle("active");
-
-          menu.classList.toggle("active");
-
-        });
-
-        document.addEventListener("click", (e) => {
-
-          if (
-            !menu.contains(e.target)
-            &&
-            !menuBtn.contains(e.target)
-          ) {
-            menu.classList.remove("active");
-            menuBtn.classList.remove("active");
-          }
-
-        });
-
-      </script>
-    </nav>
+      <div class="nav-drawer" id="nav-drawer">
+        <div>
+          <nav aria-label="Mobile">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#toolkit">Toolkit</a>
+            <a href="#reviews">Reviews</a>
+            <button type="button" class="btn btn-dark" data-open-hire>Hire Me</button>
+          </nav>
+        </div>
+      </div>
+    </div>
   </header>
+  <!-- @header-end -->
 
-  <main>
+  <main id="main">
 
-    <!-- ───────────────────────────────────────────
-         HERO
-    ─────────────────────────────────────────── -->
-    <section id="hero" aria-labelledby="hero-heading">
-      <!-- Layer 1: Black background (handled by #hologram-canvas & body bg) -->
-      <div class="hero-bg">
-        <div class="hero-bg-images" aria-hidden="true">
-          <img src="project_brand.png" alt="" loading="lazy" />
-          <img src="project_digital.png" alt="" loading="lazy" />
-          <img src="project_packaging.png" alt="" loading="lazy" />
-          <img src="project_motion.png" alt="" loading="lazy" />
-          <img src="project_web.png" alt="" loading="lazy" />
-          <img src="project_brand.png" alt="" loading="lazy" />
+    <!-- ─── HERO ─────────────────────────────────────────── -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-badge hero-in" style="--d:.05s">
+          <span class="pulse" aria-hidden="true"></span>
+          Graphic &amp; Brand Designer<span class="hide-sm"> · Available for projects</span>
         </div>
-        <div class="hero-gradient" aria-hidden="true"></div>
-      </div>
 
-      <!-- Layer 2: StarCloud particle effect -->
-      <!-- Heavy canvas effects removed for premium Framer-style performance -->
-      <div class="hero-starcloud-glow" aria-hidden="true" data-parallax="0.05"></div>
-
-      <!-- Floating SWIZZZ Keys Effect -->
-      <div class="hero-floating-keys" aria-hidden="true">
-        <img src="uploads/swizzz_keys_transparent.png" alt="SWIZZZ Floating Keys">
-      </div>
-
-      <div class="hero-inner">
-
-        <h1 class="hero-heading" id="hero-heading">
-          <span class="line"><span class="line-inner" id="hero-line-1" style="transform:none;opacity:1;"></span></span>
-          <span class="line"><span class="line-inner accent" id="hero-line-2" style="transform:none;opacity:1;"></span></span>
-          <span class="line"><span class="line-inner" id="hero-line-3" style="transform:none;opacity:1;"></span></span>
+        <h1 class="text-display" id="hero-title">
+          <span class="line hero-in" style="--d:.12s">Turning ideas into</span>
+          <span class="line hero-in" style="--d:.22s"><span class="accent">scroll-stopping</span> visuals<span class="dot">.</span></span>
         </h1>
 
-        <style>
-          .hero-letter {
-            display: inline-block;
-            opacity: 0;
-            transform: translateY(18px) scale(0.9);
-            transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1);
-          }
-          .hero-letter.lit {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-          .hero-letter-space {
-            display: inline-block;
-            width: 0.28em;
-          }
-        </style>
-
-        <script>
-          (function () {
-            var lines = [
-              { id: 'hero-line-1', words: ['TURNING'],       accent: false },
-              { id: 'hero-line-2', words: ['VIEWS','INTO'],  accent: false },
-              { id: 'hero-line-3', words: ['VISUALS'],       accent: true  }
-            ];
-
-            var allSpans = [];
-
-            lines.forEach(function(line) {
-              var el = document.getElementById(line.id);
-              if (!el) return;
-              line.words.forEach(function(word, wi) {
-                if (wi > 0) {
-                  var sp = document.createElement('span');
-                  sp.className = 'hero-letter-space';
-                  el.appendChild(sp);
-                }
-                word.split('').forEach(function(ch) {
-                  var s = document.createElement('span');
-                  s.className = 'hero-letter';
-                  s.textContent = ch;
-                  el.appendChild(s);
-                  allSpans.push(s);
-                });
-              });
-              if (line.accent) {
-                var dot = document.createElement('span');
-                dot.className = 'accent-orange hero-letter';
-                dot.textContent = '.';
-                el.appendChild(dot);
-                allSpans.push(dot);
-              }
-            });
-
-            /* Wait for preloader to fully exit (~2400ms) then type */
-            var DELAY = 2400;
-            var GAP   = 55;
-
-            allSpans.forEach(function(s, i) {
-              setTimeout(function() { s.classList.add('lit'); }, DELAY + i * GAP);
-            });
-          })();
-        </script>
-
-
-        <!-- Typewriter role cycling — stays fixed, no slide animation -->
-        <div style="
-          margin-top: 32px;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          opacity: 1 !important;
-          transform: none !important;
-          animation: none !important;
-          position: relative;
-          z-index: 5;
-        ">
-          <span style="
-            font-size: clamp(0.55rem, 1vw, 0.95rem);
-            font-weight: 600;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--gray);
-          ">I'm a</span>
-          <span id="hero-typewriter" style="
-            font-size: clamp(0.6rem, 1.2vw, 1.05rem);
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--orange);
-            border-right: 2.5px solid var(--orange);
-            padding-right: 3px;
-            white-space: nowrap;
-            min-height: 1.2em;
-            display: inline-block;
-          "></span>
-        </div>
-
-        <div class="hero-sub">
-
-
-          <div class="hero-ctas">
-            <a href="#projects" class="btn-primary">
-              <span>View Work</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor"
-                stroke-width="2.5" viewBox="0 0 24 24">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-            <a href="#contact" class="btn-secondary btn-hire-me">
-              <span>Hire Me</span>
-            </a>
-            <style>
-              @media (max-width: 768px) {
-                .hero-ctas a {
-                  font-size: 12px !important;
-                  white-space: nowrap;
-                }
-              }
-            </style>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-scroll-hint" aria-hidden="true">
-        <div class="scroll-line"></div>
-        <span>Scroll</span>
-      </div>
-    </section>
-
-    <!-- ───────────────────────────────────────────
-         MARQUEE
-    ─────────────────────────────────────────── -->
-    <div class="marquee-section" aria-hidden="true">
-      <div class="marquee-track">
-        <!-- Set A -->
-        <span class="marquee-item">Brand Identity <span class="sep"></span></span>
-        <span class="marquee-item">Social Media Design <span class="sep"></span></span>
-        <span class="marquee-item">YouTube Thumbnails <span class="sep"></span></span>
-        <span class="marquee-item">UI / UX Design <span class="sep"></span></span>
-        <span class="marquee-item">Packaging Design <span class="sep"></span></span>
-        <span class="marquee-item">Flyer &amp; Print Design <span class="sep"></span></span>
-        <span class="marquee-item">LinkedIn Cover Design <span class="sep"></span></span>
-        <span class="marquee-item">Typography <span class="sep"></span></span>
-        <!-- Set B — exact duplicate for seamless loop -->
-        <span class="marquee-item">Brand Identity <span class="sep"></span></span>
-        <span class="marquee-item">Social Media Design <span class="sep"></span></span>
-        <span class="marquee-item">YouTube Thumbnails <span class="sep"></span></span>
-        <span class="marquee-item">UI / UX Design <span class="sep"></span></span>
-        <span class="marquee-item">Packaging Design <span class="sep"></span></span>
-        <span class="marquee-item">Flyer &amp; Print Design <span class="sep"></span></span>
-        <span class="marquee-item">LinkedIn Cover Design <span class="sep"></span></span>
-        <span class="marquee-item">Typography <span class="sep"></span></span>
-      </div>
-    </div>
-
-    <!-- ───────────────────────────────────────────
-         PROJECTS
-    ─────────────────────────────────────────── -->
-    <section id="projects" class="section" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-block">
-            <p class="eyebrow fade-up">Selected Work</p>
-            <h2 class="heading-xl fade-up" id="projects-heading" style="transition-delay:0.1s">
-              Case Studies &amp;<br />Creative Projects
-            </h2>
-          </div>
-          <p class="section-meta fade-up" style="transition-delay:0.2s">
-            Each project is a unique visual journey — from strategy and concept through to the final pixel. Hover to
-            pause.
-          </p>
-        </div>
-      </div>
-
-      <div class="carousel-outer" id="carousel-outer" role="region" aria-label="Project Carousel">
-        <div class="carousel-track" id="carousel-track">
-
-          <article class="project-card" id="project-card-1" tabindex="0" role="button"
-            aria-label="Social Media Poster Design">
-            <div class="project-card-img project-card-img--social">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_social.jpg" alt="Social Media Poster Design" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body">
-              <span class="project-card-num">01</span>
-              <h3 class="project-card-title">Social Media Poster Design</h3>
-              <div class="project-card-tags"><span class="project-tag">Social Media</span><span class="project-tag">Ad
-                  Creative</span><span class="project-tag">Marketing Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-
-          <article class="project-card" id="project-card-2" tabindex="0" role="button"
-            aria-label="YouTube Thumbnail Design">
-            <div class="project-card-img project-card-img--yt">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_youtube.jpg" alt="YouTube Thumbnail Design" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body">
-              <span class="project-card-num">02</span>
-              <h3 class="project-card-title">YouTube Thumbnail Design</h3>
-              <div class="project-card-tags"><span class="project-tag">YouTube</span><span
-                  class="project-tag">Thumbnail</span><span class="project-tag">CTR Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-
-          <article class="project-card" id="project-card-3" tabindex="0" role="button" aria-label="Packaging Design">
-            <div class="project-card-img project-card-img--packaging">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_packaging.jpg" alt="Packaging Design" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body">
-              <span class="project-card-num">03</span>
-              <h3 class="project-card-title">Packaging Design</h3>
-              <div class="project-card-tags"><span class="project-tag">Packaging</span><span
-                  class="project-tag">Branding</span><span class="project-tag">Product Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-
-          <article class="project-card" id="project-card-4" tabindex="0" role="button"
-            aria-label="LinkedIn Cover Design">
-            <div class="project-card-img project-card-img--linkedin">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_linkedin.jpg" alt="LinkedIn Cover Design" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body">
-              <span class="project-card-num">04</span>
-              <h3 class="project-card-title">LinkedIn Cover Design</h3>
-              <div class="project-card-tags"><span class="project-tag">LinkedIn</span><span class="project-tag">Personal
-                  Branding</span><span class="project-tag">Banner Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-
-          <article class="project-card" id="project-card-5" tabindex="0" role="button" aria-label="Flyer Design">
-            <div class="project-card-img project-card-img--flyer">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_flyer.jpg" alt="Flyer Design" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body">
-              <span class="project-card-num">05</span>
-              <h3 class="project-card-title">Flyer Design</h3>
-              <div class="project-card-tags"><span class="project-tag">Print Design</span><span
-                  class="project-tag">Promotional</span><span class="project-tag">Marketing</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-
-          <article class="project-card" id="project-card-6" tabindex="0" role="button" aria-label="UI/UX Design">
-            <div class="project-card-img project-card-img--uiux">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_uiux.jpg" alt="UI/UX Design" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body">
-              <span class="project-card-num">06</span>
-              <h3 class="project-card-title">UI/UX Design</h3>
-              <div class="project-card-tags"><span class="project-tag">UI Design</span><span class="project-tag">UX
-                  Experience</span><span class="project-tag">Web Interface</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-
-          <!-- Duplicate set B for seamless loop -->
-          <article class="project-card" tabindex="-1" aria-hidden="true">
-            <div class="project-card-img project-card-img--social">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_social.jpg" alt="" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body"><span class="project-card-num">01</span>
-              <h3 class="project-card-title">Social Media Poster Design</h3>
-              <div class="project-card-tags"><span class="project-tag">Social Media</span><span class="project-tag">Ad
-                  Creative</span><span class="project-tag">Marketing Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-          <article class="project-card" tabindex="-1" aria-hidden="true">
-            <div class="project-card-img project-card-img--yt">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_youtube.jpg" alt="" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body"><span class="project-card-num">02</span>
-              <h3 class="project-card-title">YouTube Thumbnail Design</h3>
-              <div class="project-card-tags"><span class="project-tag">YouTube</span><span
-                  class="project-tag">Thumbnail</span><span class="project-tag">CTR Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-          <article class="project-card" tabindex="-1" aria-hidden="true">
-            <div class="project-card-img project-card-img--packaging">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_packaging.jpg" alt="" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body"><span class="project-card-num">03</span>
-              <h3 class="project-card-title">Packaging Design</h3>
-              <div class="project-card-tags"><span class="project-tag">Packaging</span><span
-                  class="project-tag">Branding</span><span class="project-tag">Product Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-          <article class="project-card" tabindex="-1" aria-hidden="true">
-            <div class="project-card-img project-card-img--linkedin">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_linkedin.jpg" alt="" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body"><span class="project-card-num">04</span>
-              <h3 class="project-card-title">LinkedIn Cover Design</h3>
-              <div class="project-card-tags"><span class="project-tag">LinkedIn</span><span class="project-tag">Personal
-                  Branding</span><span class="project-tag">Banner Design</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-          <article class="project-card" tabindex="-1" aria-hidden="true">
-            <div class="project-card-img project-card-img--flyer">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_flyer.jpg" alt="" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body"><span class="project-card-num">05</span>
-              <h3 class="project-card-title">Flyer Design</h3>
-              <div class="project-card-tags"><span class="project-tag">Print Design</span><span
-                  class="project-tag">Promotional</span><span class="project-tag">Marketing</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-          </article>
-          <article class="project-card" tabindex="-1" aria-hidden="true">
-            <div class="project-card-img project-card-img--uiux">
-              <div class="card-visual-inner">
-                <img src="THumbnail/thumb_uiux.jpg" alt="" loading="lazy"
-                  style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
-              </div>
-            </div>
-            <div class="project-card-glow" aria-hidden="true"></div>
-            <div class="project-card-body"><span class="project-card-num">06</span>
-              <h3 class="project-card-title">UI/UX Design</h3>
-              <div class="project-card-tags"><span class="project-tag">UI Design</span><span class="project-tag">UX
-                  Experience</span><span class="project-tag">Web Interface</span></div>
-            </div>
-            <div class="project-card-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg></div>
-            <script>
-              const outer = document.querySelector(".carousel-outer");
-              const track = document.querySelector(".carousel-track");
-
-              const isCarouselMobile = () => window.innerWidth <= 768;
-
-              let isDown = false;
-              let isScrollingActive = true;
-              let startX;
-              let scrollLeft;
-              let scrollTimeout;
-              let wrapOffset = 0;
-
-              // Dynamically cache the start offset of duplicate cards to prevent layout thrashing
-              function updateWrapOffset() {
-                const cards = Array.from(track.querySelectorAll('.project-card'));
-                if (cards.length >= 7 && cards[6]) {
-                  wrapOffset = cards[6].offsetLeft;
-                } else {
-                  wrapOffset = track.scrollWidth / 2;
-                }
-              }
-
-              // Initial calculation & updates on window resize or orient change
-              updateWrapOffset();
-              window.addEventListener("load", updateWrapOffset);
-              window.addEventListener("resize", updateWrapOffset);
-              window.addEventListener("orientationchange", () => setTimeout(updateWrapOffset, 200));
-
-              // Auto marquee
-              let autoSpeed = 1.5;
-
-              function autoScroll() {
-                if (isCarouselMobile()) {
-                  // Mobile Javascript scroll
-                  if (isScrollingActive && !isDown) {
-                    outer.scrollLeft += autoSpeed; // Smooth speed for mobile
-                    if (wrapOffset > 0 && outer.scrollLeft >= wrapOffset) {
-                      outer.scrollLeft -= wrapOffset;
-                    }
-                  }
-                } else {
-                  // Desktop Original scroll
-                  if (!isDown) {
-                    outer.scrollLeft += autoSpeed;
-                    if (
-                      outer.scrollLeft >=
-                      (track.scrollWidth - outer.clientWidth) / 2
-                    ) {
-                      outer.scrollLeft = 0;
-                    }
-                  }
-                }
-                requestAnimationFrame(autoScroll);
-              }
-
-              requestAnimationFrame(autoScroll);
-
-              // Seamless Scroll Wrap-Around & Resume logic on Mobile
-              let isWrapping = false;
-              outer.addEventListener("scroll", () => {
-                if (!isCarouselMobile()) return;
-                if (isWrapping || wrapOffset <= 0) return;
-
-                // Seamless Infinite Loop checks (both directions)
-                if (outer.scrollLeft >= wrapOffset) {
-                  isWrapping = true;
-                  outer.scrollLeft -= wrapOffset;
-                  if (isDown) scrollLeft -= wrapOffset;
-                  isWrapping = false;
-                } else if (outer.scrollLeft <= 0.5) {
-                  isWrapping = true;
-                  outer.scrollLeft += wrapOffset;
-                  if (isDown) scrollLeft += wrapOffset;
-                  isWrapping = false;
-                }
-              });
-
-              // Mouse Drag (for desktop / mouse users)
-              outer.addEventListener("mousedown", (e) => {
-                isDown = true;
-                isScrollingActive = false;
-                startX = e.pageX;
-                scrollLeft = outer.scrollLeft;
-                outer.style.cursor = "grabbing";
-              });
-
-              window.addEventListener("mouseup", () => {
-                isDown = false;
-                outer.style.cursor = "grab";
-                clearTimeout(scrollTimeout);
-                scrollTimeout = setTimeout(() => {
-                  isScrollingActive = true;
-                }, 200);
-              });
-
-              outer.addEventListener("mousemove", (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const walk = (e.pageX - startX) * 2;
-                outer.scrollLeft = scrollLeft - walk;
-              });
-
-              // Touch Swiping (on mobile we let the browser handle native touch scroll,
-              // but we capture start/end to pause/resume marquee smoothly)
-              outer.addEventListener("touchstart", (e) => {
-                isDown = true;
-                isScrollingActive = false;
-                startX = e.touches[0].pageX;
-                scrollLeft = outer.scrollLeft;
-              });
-
-              outer.addEventListener("touchend", () => {
-                isDown = false;
-                clearTimeout(scrollTimeout);
-                scrollTimeout = setTimeout(() => {
-                  isScrollingActive = true;
-                }, 800);
-              });
-            </script>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────────────────────────────────────
-         ABOUT
-    ─────────────────────────────────────────── -->
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="about-grid">
-
-          <!-- Left: circular portrait -->
-          <div class="about-visual-col">
-            <div class="about-radial-glow" aria-hidden="true" data-parallax="0.1"></div>
-            <div class="about-rotating-ring" aria-hidden="true"></div>
-
-            <div class="about-circle-wrap" id="about-portrait">
-              <img src="profile_swizzz.jpg" alt="SwizzZ – Creative Designer portrait" loading="lazy" />
-              <div class="about-circle-glow" aria-hidden="true"></div>
-              <div class="about-img-mask" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <!-- Right: content -->
-          <div class="about-content">
-            <p class="eyebrow fade-up">Who I Am</p>
-            <h3 class="heading-xl fade-up" id="about-heading" style="transition-delay:0.1s">
-              I'm <span id="suganesh-type" style="color:#FF7A00; display:inline-block;"><span class="sug-letter" style="opacity:0">S</span><span class="sug-letter" style="opacity:0">U</span><span class="sug-letter" style="opacity:0">G</span><span class="sug-letter" style="opacity:0">A</span><span class="sug-letter" style="opacity:0">N</span><span class="sug-letter" style="opacity:0">E</span><span class="sug-letter" style="opacity:0">S</span><span class="sug-letter" style="opacity:0">H</span></span><span class="accent-orange" style="opacity:0" id="suganesh-dot">.</span>
-            </h3>
-
-            <style>
-              .sug-letter {
-                display: inline-block;
-                transform: translateY(12px);
-                transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1);
-              }
-              .sug-letter.visible {
-                opacity: 1 !important;
-                transform: translateY(0);
-              }
-              #suganesh-dot {
-                display: inline-block;
-                transition: opacity 0.3s ease 0.6s;
-              }
-              #suganesh-dot.visible {
-                opacity: 1 !important;
-              }
-            </style>
-
-            <script>
-              (function () {
-                const letters = document.querySelectorAll('.sug-letter');
-                const dot     = document.getElementById('suganesh-dot');
-                const heading = document.getElementById('about-heading');
-                let played = false;
-
-                function playType() {
-                  if (played) return;
-                  played = true;
-                  letters.forEach(function(el, i) {
-                    setTimeout(function() {
-                      el.classList.add('visible');
-                    }, i * 80);
-                  });
-                  setTimeout(function() {
-                    dot.classList.add('visible');
-                  }, letters.length * 80 + 120);
-                }
-
-                const obs = new IntersectionObserver(function(entries) {
-                  entries.forEach(function(entry) {
-                    if (entry.isIntersecting) playType();
-                  });
-                }, { threshold: 0.4 });
-
-                obs.observe(heading);
-              })();
-            </script>
-
-            <p class="body-text fade-up">
-              <em style="color:var(--white); font-style:normal; font-weight:600;">A Graphic Designer</em> based in
-              Vellore, with 2 years of creative experience at Valavan Academy. I specialize in bold,
-              scroll-stopping visuals for social media, logos, branding, and thumbnails.
-
-              Whether it's a clean website cover or a high-impact Instagram post, I bring ideas to
-              life using Photoshop, Illustrator, and Figma.
-            </p>
-
-
-
-            <!-- Glassmorphism stats -->
-            <div class="about-stats fade-up" style="transition-delay:0.3s">
-              <div class="stat-item">
-                <span class="stat-number" data-count="100" data-suffix="+">0<span class="orange">+</span></span>
-                <span class="stat-label">Projects</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number" data-count="2" data-suffix="yrs">0<span class="orange">yrs</span></span>
-                <span class="stat-label">Experience</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number" data-count="10" data-suffix="+">0<span class="orange">+</span></span>
-                <span class="stat-label">Clients</span>
-              </div>
-            </div>
-
-            <div class="hero-ctas fade-up" style="transition-delay:0.4s">
-              <a href="#contact" class="btn-primary btn-work-together">
-                <span>Work Together</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor"
-                  stroke-width="2.5" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-              <button class="btn-secondary btn-hire-me" type="button">
-                <span>Hire Me</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────────────────────────────────────
-         SERVICES
-    ─────────────────────────────────────────── -->
-    <section id="services" class="section" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-block">
-            <p class="eyebrow fade-up">What I Do</p>
-            <h2 class="heading-xl fade-up" id="services-heading" style="transition-delay:0.1s">
-              Services &amp;<br />Capabilities
-            </h2>
-          </div>
-          <p class="section-meta fade-up" style="transition-delay:0.2s">
-            Every service is delivered with obsessive attention to detail, strategic thinking, and a relentless
-            commitment to visual excellence.
-          </p>
-        </div>
-
-        <div class="services-grid">
-
-          <div class="service-card-wrapper">
-            <div class="service-card">
-              <span class="service-card-num">01</span>
-              <div class="service-icon">🎨</div>
-              <h3 class="service-title">Brand Identity</h3>
-              <p class="service-desc">Logo design, visual systems, brand guidelines, and identity packages that define
-                who
-                you are and how the world sees you.</p>
-            </div>
-          </div>
-
-          <div class="service-card-wrapper">
-            <div class="service-card">
-              <span class="service-card-num">02</span>
-              <div class="service-icon">📱</div>
-              <h3 class="service-title">Social Media Design</h3>
-              <p class="service-desc">Scroll-stopping posts, ad creatives, and campaign visuals engineered for maximum
-                engagement and brand recall.</p>
-            </div>
-          </div>
-
-          <div class="service-card-wrapper">
-            <div class="service-card">
-              <span class="service-card-num">03</span>
-              <div class="service-icon">🎬</div>
-              <h3 class="service-title">YouTube Thumbnails</h3>
-              <p class="service-desc">High-CTR thumbnail designs that demand clicks. Data-informed aesthetics built
-                around
-                your audience psychology.</p>
-            </div>
-          </div>
-
-          <div class="service-card-wrapper">
-            <div class="service-card">
-              <span class="service-card-num">04</span>
-              <div class="service-icon">📦</div>
-              <h3 class="service-title">Packaging Design</h3>
-              <p class="service-desc">Product packaging that stands out on shelves and screens — combining premium
-                aesthetics with clear communication.</p>
-            </div>
-          </div>
-
-          <div class="service-card-wrapper">
-            <div class="service-card">
-              <span class="service-card-num">05</span>
-              <div class="service-icon">🖥️</div>
-              <h3 class="service-title">UI / UX Design</h3>
-              <p class="service-desc">Clean, intuitive digital interfaces — from app screens to web dashboards — that
-                balance beauty with seamless usability.</p>
-            </div>
-          </div>
-
-          <div class="service-card-wrapper">
-            <div class="service-card">
-              <span class="service-card-num">06</span>
-              <div class="service-icon">✍️</div>
-              <h3 class="service-title">Flyer &amp; Print Design</h3>
-              <p class="service-desc">Event flyers, promotional materials, and print-ready assets designed to capture
-                attention in any medium.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────────────────────────────────────
-         CLIENT LOGOS MARQUEE
-    ─────────────────────────────────────────── -->
-    <section id="clients" class="clients-section" aria-labelledby="clients-heading">
-      <div class="container">
-        <div class="clients-header">
-          <p class="eyebrow">Trusted By</p>
-          <h2 class="heading-xl" id="clients-heading">
-            Clients I've <span style="color:#FF7A00;">Worked With</span><span class="accent-orange">.</span>
-          </h2>
-        </div>
-      </div>
-
-      <!-- Infinite Logo Marquee -->
-      <div class="logo-marquee-wrap" aria-hidden="true">
-        <div class="logo-marquee-track">
-          <!-- Set A -->
-          <div class="logo-item"><img src="uploads/Logo/FAST IN Q.png" alt="Fast In Q" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/HAPPY MINDS.png" alt="Happy Minds" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/Laso pic.png" alt="Laso" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/PP.png" alt="PP" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/RE.png" alt="RE" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/TNCC.png" alt="TNCC" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/XUMO.png" alt="XUMO" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/Zen x ai.png" alt="Zen x AI" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/pa.png" alt="PA" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/va.png" alt="VA" loading="lazy" /></div>
-          <!-- Set B - exact duplicate for seamless infinite loop -->
-          <div class="logo-item"><img src="uploads/Logo/FAST IN Q.png" alt="Fast In Q" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/HAPPY MINDS.png" alt="Happy Minds" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/Laso pic.png" alt="Laso" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/PP.png" alt="PP" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/RE.png" alt="RE" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/TNCC.png" alt="TNCC" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/XUMO.png" alt="XUMO" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/Zen x ai.png" alt="Zen x AI" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/pa.png" alt="PA" loading="lazy" /></div>
-          <div class="logo-item"><img src="uploads/Logo/va.png" alt="VA" loading="lazy" /></div>
-        </div>
-      </div>
-
-      <style>
-        /* ── Clients Section ── */
-        .clients-section {
-          padding: 40px 0 60px;
-          overflow: hidden;
-        }
-
-        .clients-header {
-          text-align: center;
-          margin-bottom: 72px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-
-        /* ── Logo Marquee ── */
-        .logo-marquee-wrap {
-          position: relative;
-          width: 100%;
-          overflow: hidden;
-          /* Soft fade edges */
-          -webkit-mask-image: linear-gradient(
-            to right,
-            transparent 0%,
-            #000 12%,
-            #000 88%,
-            transparent 100%
-          );
-          mask-image: linear-gradient(
-            to right,
-            transparent 0%,
-            #000 12%,
-            #000 88%,
-            transparent 100%
-          );
-        }
-
-        .logo-marquee-track {
-          display: flex;
-          align-items: center;
-          gap: 48px;
-          width: max-content;
-          animation: logoScroll 28s linear infinite;
-        }
-
-        .logo-marquee-track:hover {
-          animation-play-state: paused;
-        }
-
-        @keyframes logoScroll {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-
-        .logo-item {
-          flex-shrink: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 12px 20px;
-          border-radius: 14px;
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(255, 122, 0, 0.08);
-          transition: background 0.3s ease, border-color 0.3s ease;
-        }
-
-        .logo-item:hover {
-          background: rgba(255, 122, 0, 0.08);
-          border-color: rgba(255, 122, 0, 0.22);
-        }
-
-        .logo-item img {
-          height: 44px;
-          width: auto;
-          max-width: 110px;
-          object-fit: contain;
-          filter: grayscale(1) brightness(0.75);
-          transition: filter 0.35s ease, transform 0.35s ease;
-        }
-
-        .logo-item:hover img {
-          filter: grayscale(0) brightness(1);
-          transform: scale(1.08);
-        }
-
-        @media (max-width: 768px) {
-          .clients-section {
-            padding: 60px 0 40px;
-          }
-          .logo-item img {
-            height: 24px;
-            max-width: 60px;
-          }
-          .logo-marquee-track {
-            gap: 30px;
-            animation-duration: 20s;
-          }
-        }
-      </style>
-    </section>
-
-    <!-- ───────────────────────────────────────────
-         SKILLS
-    ─────────────────────────────────────────── -->
-    <section id="skills" class="section" aria-labelledby="skills-heading">
-      <div class="container">
-        <div class="skills-inner">
-
-          <!-- Orbit system -->
-          <div class="orbit-system" aria-hidden="true">
-            <div class="orbit-core">✦</div>
-
-            <div class="orbit-ring orbit-ring-1">
-              <div class="orbit-planet" style="--angle:0deg; --radius:100px">
-                <img src="photoshop.png" alt="Photoshop" />
-                <span class="orbit-planet-label">Photoshop</span>
-              </div>
-              <div class="orbit-planet" style="--angle:180deg; --radius:100px">
-                <img src="illustrator.png" alt="Illustrator" />
-                <span class="orbit-planet-label">Illustrator</span>
-              </div>
-            </div>
-
-            <div class="orbit-ring orbit-ring-2">
-              <div class="orbit-planet" style="--angle:60deg; --radius:165px">
-                <img src="figma.png" alt="Figma" />
-                <span class="orbit-planet-label">Figma</span>
-              </div>
-              <div class="orbit-planet" style="--angle:240deg; --radius:165px">
-                <img src="canva.png" alt="Canva" />
-                <span class="orbit-planet-label">Canva</span>
-              </div>
-            </div>
-
-            <div class="orbit-ring orbit-ring-3">
-              <div class="orbit-planet" style="--angle:180deg; --radius:230px">
-                <img src="wordpress.png" alt="WordPress" />
-                <span class="orbit-planet-label">WordPress</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Skills list -->
-          <div>
-            <p class="eyebrow fade-up">Toolkit</p>
-            <h2 class="heading-xl fade-up" id="skills-heading" style="transition-delay:0.1s; margin-bottom:48px">
-              Skills &amp;<br />Software
-            </h2>
-
-            <div class="skills-list fade-up" style="transition-delay:0.2s">
-              <div class="skill-item">
-                <div class="skill-item-head">
-                  <span class="skill-name">Adobe Photoshop</span>
-                  <span class="skill-pct">90%</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-fill" data-pct="90"></div>
-                </div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-item-head">
-                  <span class="skill-name">Adobe Illustrator</span>
-                  <span class="skill-pct">60%</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-fill" data-pct="60"></div>
-                </div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-item-head">
-                  <span class="skill-name">Canva</span>
-                  <span class="skill-pct">90%</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-fill" data-pct="90"></div>
-                </div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-item-head">
-                  <span class="skill-name">Figma</span>
-                  <span class="skill-pct">60%</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-fill" data-pct="60"></div>
-                </div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-item-head">
-                  <span class="skill-name">WordPress</span>
-                  <span class="skill-pct">60%</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-fill" data-pct="60"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────────────────────────────────────
-         TESTIMONIALS
-    ─────────────────────────────────────────── -->
-    <section id="testimonials" class="section" aria-labelledby="testimonials-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-block">
-            <p class="eyebrow fade-up">Kind Words</p>
-            <h2 class="heading-xl fade-up" id="testimonials-heading" style="transition-delay:0.1s">
-              What Clients<br />Say
-            </h2>
-          </div>
-        </div>
-
-        <div class="testimonials-carousel fade-up" style="transition-delay:0.2s">
-          <div class="testimonial-track">
-
-            <div class="testimonial-card active">
-              <p class="testimonial-quote">
-                SwizzZ delivered a brand identity that completely transformed how our audience perceives us.
-                The attention to detail and creative vision exceeded every expectation. Truly Awwwards-level work.
-              </p>
-              <div class="testimonial-author">
-                <div class="testimonial-avatar">R</div>
-                <div class="testimonial-info">
-                  <span class="name">Rahul Mehta</span>
-                  <span class="role">Founder, BoldBrand Studio</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card">
-              <p class="testimonial-quote">
-                The YouTube thumbnails SwizzZ created boosted our CTR by over 40%. The designs are bold, clear,
-                and scroll-stopping. Our channel growth has been incredible since working together.
-              </p>
-              <div class="testimonial-author">
-                <div class="testimonial-avatar">P</div>
-                <div class="testimonial-info">
-                  <span class="name">Priya Sharma</span>
-                  <span class="role">Content Creator, 200K+ Subscribers</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="testimonial-card">
-              <p class="testimonial-quote">
-                Our packaging redesign generated massive positive feedback at launch. SwizzZ understood
-                our brand DNA perfectly and translated it into a product that practically sells itself on the shelf.
-              </p>
-              <div class="testimonial-author">
-                <div class="testimonial-avatar">A</div>
-                <div class="testimonial-info">
-                  <span class="name">Arjun Kapoor</span>
-                  <span class="role">CEO, NaturalLeaf Co.</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="testimonial-controls">
-            <div class="t-dots">
-              <div class="t-dot active" data-idx="0"></div>
-              <div class="t-dot" data-idx="1"></div>
-              <div class="t-dot" data-idx="2"></div>
-            </div>
-            <button class="t-btn" id="t-prev" aria-label="Previous testimonial">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                stroke-width="2">
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button class="t-btn" id="t-next" aria-label="Next testimonial">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────────────────────────────────────
-         CONTACT
-    ─────────────────────────────────────────── -->
-    <section id="contact" class="section" aria-labelledby="contact-heading">
-      <div class="contact-glow" aria-hidden="true" data-parallax="-0.05"></div>
-      <div class="container">
-        <div class="contact-inner">
-          <p class="eyebrow fade-up"
-            style="display:block; width:100%; text-align:center !important; margin:0 auto; font-size:8px; letter-spacing:2px;">
-            Get In Touch
-          </p>
-          <h2 class="contact-heading fade-up" id="contact-heading" style="transition-delay:0.1s">LET'S<br />CREATE</h2>
-
-          <a href="mailto:swizzzdzign@gmail.com" class="contact-email-link fade-up" style="transition-delay:0.2s"
-            aria-label="Email SwizzZ">
-            swizzzdzign@gmail.com
+        <p class="text-lead hero-sub hero-in" style="--d:.34s">
+          I'm Suganesh — a graphic designer from Vellore crafting brand identities, social media
+          creatives, YouTube thumbnails and packaging that people actually stop for.
+        </p>
+
+        <div class="hero-ctas hero-in" style="--d:.44s">
+          <a href="#work" class="btn btn-dark">
+            View My Work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </a>
-
-          <div class="contact-socials fade-up" style="transition-delay:0.4s">
-            <a href="https://www.behance.net/swizzzdzign" class="social-link" aria-label="Behance profile"
-              title="Behance" target="_blank">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M7.803 5.731c.589 0 1.119.051 1.605.155.483.103.903.264 1.253.491.35.228.622.519.814.875.192.356.288.791.288 1.306 0 .562-.126 1.03-.379 1.399-.254.37-.619.673-1.092.909.657.19 1.145.525 1.468 1.01.323.483.485 1.072.485 1.769 0 .553-.103 1.037-.311 1.453a2.96 2.96 0 01-.849 1.03 3.862 3.862 0 01-1.26.617c-.481.138-.988.207-1.52.207H2V5.731h5.803zm-.351 4.972c.46 0 .838-.109 1.13-.325.293-.218.439-.557.439-1.022 0-.262-.048-.478-.143-.649a1.02 1.02 0 00-.38-.399 1.645 1.645 0 00-.56-.198 3.4 3.4 0 00-.676-.063H4.423v2.656h3.029zm.166 5.239c.247 0 .482-.025.706-.074.225-.05.422-.131.59-.246.168-.115.302-.268.401-.459.1-.191.15-.431.15-.718 0-.573-.16-.979-.481-1.22-.321-.24-.749-.36-1.28-.36H4.423v3.077h3.195zm9.565-1.406c.273.266.682.398 1.229.398.384 0 .714-.096.991-.288.277-.191.446-.393.508-.604h1.922c-.307.955-.78 1.638-1.412 2.051-.634.413-1.4.619-2.3.619-.624 0-1.187-.101-1.687-.304a3.604 3.604 0 01-1.27-.855 3.733 3.733 0 01-.8-1.31 4.862 4.862 0 01-.277-1.654c0-.594.096-1.143.285-1.649a3.817 3.817 0 01.813-1.311 3.75 3.75 0 011.257-.867 4.082 4.082 0 011.614-.313c.66 0 1.239.127 1.736.382.497.255.909.6 1.236 1.034.327.434.562.93.706 1.487.143.558.194 1.145.151 1.76h-5.733c.021.596.199 1.028.471 1.294zm2.138-3.622c-.217-.24-.563-.36-1.035-.36-.306 0-.561.052-.766.156a1.488 1.488 0 00-.49.384 1.38 1.38 0 00-.254.499 2.52 2.52 0 00-.078.508h3.084c-.073-.51-.245-.947-.46-1.187zM15.068 7.5h4.343V8.8h-4.343V7.5z" />
-              </svg>
-            </a>
-            <a href="https://www.instagram.com/dzign_swizzz/" class="social-link" aria-label="Instagram profile"
-              title="Instagram" target="_blank">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.8">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/suganesh-k-4877032b4/" class="social-link"
-              aria-label="LinkedIn profile" title="LinkedIn" target="_blank">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </a>
-            <a href="https://wa.me/917305290305" class="social-link" aria-label="WhatsApp" title="WhatsApp"
-              target="_blank">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-              </svg>
-            </a>
-          </div>
+          <button type="button" class="btn btn-light" data-open-hire>Start a Project</button>
         </div>
+      </div>
+
+      <div class="pile" aria-hidden="true">
+        <span class="pill" style="--x:1%;--y:62%;--r:-27deg;--i:0">Social Media</span>
+        <span class="pill" style="--x:13%;--y:20%;--r:-9deg;--i:1">Branding</span>
+        <span class="pill" style="--x:25%;--y:42%;--r:28deg;--i:2">Packaging</span>
+        <span class="pill" style="--x:42%;--y:4%;--r:46deg;--i:3">UI / UX</span>
+        <span class="pill" style="--x:55%;--y:8%;--r:-16deg;--i:4">LinkedIn Covers</span>
+        <span class="pill" style="--x:57%;--y:36%;--r:-6deg;--i:5">Typography</span>
+        <span class="pill" style="--x:79%;--y:18%;--r:60deg;--i:6">Print</span>
+        <span class="pill is-alt" style="--x:62%;--y:64%;--r:9deg;--i:7">Logo Design</span>
+        <span class="pill" style="--x:84%;--y:56%;--r:-22deg;--i:8">Flyers</span>
+        <span class="pill" style="--x:28%;--y:76%;--r:0deg;--i:9">YouTube Thumbnails</span>
+        <span class="pile-avatar"><img src="profile_swizzz.jpg" alt="" width="1024" height="613" /></span>
       </div>
     </section>
 
+    <div class="panel">
+
+      <!-- ─── SCROLL BAND ──────────────────────────────────── -->
+      <section class="band" aria-label="What I design">
+        <div class="band-track" id="band-track">
+          <span class="band-word s">Branding</span><span class="mark" aria-hidden="true"></span>
+          <span class="band-word h">Thumbnails</span><span class="mark" aria-hidden="true"></span>
+          <span class="band-word s">Social Media</span><span class="mark" aria-hidden="true"></span>
+          <span class="band-word h">Packaging</span><span class="mark" aria-hidden="true"></span>
+          <span class="band-word s">UI / UX</span><span class="mark" aria-hidden="true"></span>
+          <span class="band-word h">Print Design</span>
+        </div>
+      </section>
+
+      <!-- ─── ABOUT ────────────────────────────────────────── -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div>
+            <p class="kicker reveal">Who I am</p>
+            <h2 class="font-heading about-title reveal" id="about-title" style="margin-top:16px;--d:.05s">
+              Hi, I'm <span class="accent">Suganesh</span><span class="dot">.</span>
+            </h2>
+            <div class="about-copy text-lead reveal" style="--d:.1s">
+              <p><strong>A graphic designer based in Vellore</strong> with 2 years of creative experience at Valavan Academy.
+                I specialise in bold, scroll-stopping visuals for social media, logos, branding and thumbnails.</p>
+              <p>Whether it's a clean website cover or a high-impact Instagram post, I bring ideas to life using
+                Photoshop, Illustrator and Figma — with strategy behind every pixel.</p>
+            </div>
+
+            <div class="stats reveal" style="--d:.15s">
+              <div class="stat"><span class="stat-num" data-count="100">0<em>+</em></span><span class="stat-label">Projects delivered</span></div>
+              <div class="stat"><span class="stat-num" data-count="2">0<em>yrs</em></span><span class="stat-label">Experience</span></div>
+              <div class="stat"><span class="stat-num" data-count="10">0<em>+</em></span><span class="stat-label">Happy clients</span></div>
+            </div>
+
+            <div class="hero-ctas reveal" style="justify-content:flex-start;margin-top:36px;--d:.2s">
+              <button type="button" class="btn btn-dark" data-open-hire>
+                Work Together
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </button>
+              <a href="https://www.behance.net/swizzzdzign" target="_blank" rel="noopener" class="btn btn-outline">See Behance</a>
+            </div>
+          </div>
+
+          <div class="about-visual reveal" style="--d:.1s">
+            <div class="arch"><img src="profile_swizzz.jpg" alt="Suganesh working at his desk" loading="lazy" width="1024" height="613" /></div>
+            <div class="toggle-deco" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── WORK ─────────────────────────────────────────── -->
+      <section class="section section-alt" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal">Selected work</p>
+              <h2 class="text-h1 reveal" id="work-title" style="--d:.05s">Case studies &amp; <span class="accent">creative</span> projects<span class="dot">.</span></h2>
+            </div>
+            <p class="reveal" style="--d:.1s">Each project is a visual journey — from strategy and concept through to the final pixel. Pick a category to explore the full collection.</p>
+          </div>
+
+          <div class="work-grid">
+            <a href="social-media-posters.html" class="neo-card work-card reveal">
+              <div class="work-card-img"><img src="THumbnail/thumb_social.jpg" alt="Social media poster designs" loading="lazy" width="1024" height="576" /></div>
+              <div class="work-card-body">
+                <span class="work-card-num">01</span>
+                <h3 class="text-h4 work-card-title">Social Media Posters</h3>
+                <span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                <div class="tags"><span class="tag">Social Media</span><span class="tag">Ad Creative</span><span class="tag">Marketing</span></div>
+              </div>
+            </a>
+
+            <a href="youtube-thumbnails.html" class="neo-card work-card reveal" style="--d:.06s">
+              <div class="work-card-img"><img src="THumbnail/thumb_youtube.jpg" alt="YouTube thumbnail designs" loading="lazy" width="1024" height="576" /></div>
+              <div class="work-card-body">
+                <span class="work-card-num">02</span>
+                <h3 class="text-h4 work-card-title">YouTube Thumbnails</h3>
+                <span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                <div class="tags"><span class="tag">YouTube</span><span class="tag">Thumbnail</span><span class="tag">CTR Design</span></div>
+              </div>
+            </a>
+
+            <a href="linkedin-covers.html" class="neo-card work-card reveal" style="--d:.12s">
+              <div class="work-card-img"><img src="THumbnail/thumb_linkedin.jpg" alt="LinkedIn cover designs" loading="lazy" width="1024" height="576" /></div>
+              <div class="work-card-body">
+                <span class="work-card-num">03</span>
+                <h3 class="text-h4 work-card-title">LinkedIn Covers</h3>
+                <span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                <div class="tags"><span class="tag">LinkedIn</span><span class="tag">Personal Branding</span><span class="tag">Banner</span></div>
+              </div>
+            </a>
+
+            <button type="button" class="neo-card work-card reveal" data-project="packaging">
+              <div class="work-card-img"><img src="THumbnail/thumb_packaging.jpg" alt="Packaging designs" loading="lazy" width="1024" height="576" /></div>
+              <div class="work-card-body">
+                <span class="work-card-num">04</span>
+                <h3 class="text-h4 work-card-title">Packaging Design</h3>
+                <span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                <div class="tags"><span class="tag">Packaging</span><span class="tag">Branding</span><span class="tag">Product</span></div>
+              </div>
+            </button>
+
+            <button type="button" class="neo-card work-card reveal" style="--d:.06s" data-project="flyer">
+              <div class="work-card-img"><img src="THumbnail/thumb_flyer.jpg" alt="Flyer designs" loading="lazy" width="1024" height="576" /></div>
+              <div class="work-card-body">
+                <span class="work-card-num">05</span>
+                <h3 class="text-h4 work-card-title">Flyer Design</h3>
+                <span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                <div class="tags"><span class="tag">Print</span><span class="tag">Promotional</span><span class="tag">Marketing</span></div>
+              </div>
+            </button>
+
+            <button type="button" class="neo-card work-card reveal" style="--d:.12s" data-project="uiux">
+              <div class="work-card-img"><img src="THumbnail/thumb_uiux.jpg" alt="UI/UX designs" loading="lazy" width="1024" height="576" /></div>
+              <div class="work-card-body">
+                <span class="work-card-num">06</span>
+                <h3 class="text-h4 work-card-title">UI / UX Design</h3>
+                <span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+                <div class="tags"><span class="tag">UI Design</span><span class="tag">UX</span><span class="tag">Web Interface</span></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── EDITORIAL COLLAGE ────────────────────────────── -->
+      <section class="section collage-wrap" aria-labelledby="collage-title">
+        <div class="container" style="max-width:1480px">
+          <p class="collage-kicker reveal">Fresh off the artboard</p>
+          <h2 class="text-h1 collage-title reveal" id="collage-title" style="--d:.05s">Stories, <span class="accent">frame by frame</span><span class="dot">.</span></h2>
+
+          <div class="collage reveal" style="--d:.1s" data-gallery="collage">
+            <button type="button" class="tile" style="--l:1.6%;--t:54.444%;--w:14.130%;--h:30%"><img src="uploads/Social Media Posters/Saree Pleating Ad-1 .jpg.jpeg" alt="Saree pre-pleating course poster" loading="lazy" /></button>
+            <button type="button" class="tile" style="--l:16.383%;--t:18.519%;--w:21.087%;--h:41.852%"><img src="uploads/Social Media Posters/Clinic 3.jpg" alt="Clinic hair treatment poster" loading="lazy" /></button>
+            <button type="button" class="tile wide" style="--l:38.122%;--t:5.926%;--w:24.130%;--h:23.148%"><img src="uploads/media__1779777489825.jpg" alt="The secrets behind movie posters thumbnail" loading="lazy" /></button>
+            <button type="button" class="tile" style="--l:62.904%;--t:20%;--w:20.109%;--h:38.519%"><img src="uploads/Social Media Posters/ZENX AI SOLD OUT 2.jpg" alt="AI for Tamil Nadu event poster" loading="lazy" /></button>
+            <button type="button" class="tile" style="--l:83.883%;--t:33.889%;--w:14.565%;--h:31.111%"><img src="uploads/Social Media Posters/TNCC EVENT POSTER - 2026 2.jpg.jpeg" alt="Grand Summit 2026 event poster" loading="lazy" /></button>
+            <button type="button" class="tile" style="--l:16.383%;--t:61.852%;--w:20.652%;--h:35.741%"><img src="uploads/Social Media Posters/selenaa 1.jpg" alt="Selena concert poster" loading="lazy" /></button>
+            <button type="button" class="tile" style="--l:38.122%;--t:30.185%;--w:24.130%;--h:69.259%"><img src="uploads/Social Media Posters/ad4.jpg" alt="Learn video editing course poster" loading="lazy" /></button>
+            <button type="button" class="tile wide" style="--l:62.904%;--t:60%;--w:20.109%;--h:19.259%"><img src="uploads/media__1779777532256.jpg" alt="Debt trap YouTube thumbnail" loading="lazy" /></button>
+            <button type="button" class="tile wide" style="--l:62.904%;--t:80.370%;--w:20.109%;--h:18.519%"><img src="uploads/media__1779777489836.jpg" alt="Social media posters in Illustrator thumbnail" loading="lazy" /></button>
+          </div>
+
+          <p class="collage-note reveal">Posters, ad creatives and thumbnails from recent client projects. Tap any frame to see it full size.</p>
+        </div>
+      </section>
+
+      <!-- ─── CLIENTS ──────────────────────────────────────── -->
+      <section class="clients" aria-labelledby="clients-title">
+        <div class="container clients-head">
+          <h2 class="text-h2 reveal" id="clients-title">Trusted by <span class="accent">growing</span> brands<span class="dot">.</span></h2>
+          <p class="reveal" style="color:var(--text-2);max-width:380px;--d:.05s">From schools and start-ups to AI companies and creators — brands that chose bold design.</p>
+        </div>
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="logo-chip"><img src="uploads/Logo/FAST IN Q.png" alt="Fast In Q" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/HAPPY MINDS.png" alt="Happy Minds" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/Laso pic.png" alt="Laso" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/PP.png" alt="Pixel Panther" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/RE.png" alt="Raise Eagle" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/TNCC.png" alt="TNCC" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/XUMO.png" alt="XUMO" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/Zen x ai.png" alt="Zen x AI" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/pa.png" alt="PA" loading="lazy" /></div>
+            <div class="logo-chip"><img src="uploads/Logo/va.png" alt="Valavan Academy" loading="lazy" /></div>
+            <!-- duplicate set for a seamless loop -->
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/FAST IN Q.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/HAPPY MINDS.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/Laso pic.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/PP.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/RE.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/TNCC.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/XUMO.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/Zen x ai.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/pa.png" alt="" loading="lazy" /></div>
+            <div class="logo-chip" aria-hidden="true"><img src="uploads/Logo/va.png" alt="" loading="lazy" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SERVICES ─────────────────────────────────────── -->
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-head center">
+            <p class="kicker reveal">What I do</p>
+            <h2 class="text-h1 reveal" id="services-title" style="--d:.05s">Services <span class="accent">built for impact</span><span class="dot">.</span></h2>
+            <p class="reveal" style="--d:.1s">Every project gets obsessive attention to detail, strategic thinking and a relentless commitment to visual quality.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="neo-card service-card reveal">
+              <div class="service-top">
+                <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z" /><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /><path d="m2 2 7.586 7.586" /><circle cx="11" cy="11" r="2" /></svg></span>
+                <span class="service-num">01</span>
+              </div>
+              <h3 class="text-h4">Brand Identity</h3>
+              <p>Logos, visual systems and brand guidelines that define who you are and how the world sees you.</p>
+              <ul class="service-list"><li>Logo design</li><li>Brand guidelines</li><li>Stationery &amp; collateral</li></ul>
+            </article>
+
+            <article class="neo-card service-card reveal" style="--d:.06s">
+              <div class="service-top">
+                <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" /><path d="M12 18h.01" /><path d="M9.5 9.5a1.9 1.9 0 0 1 2.5-.3 1.9 1.9 0 0 1 2.5.3 1.8 1.8 0 0 1 0 2.5L12 14.5 9.5 12a1.8 1.8 0 0 1 0-2.5z" /></svg></span>
+                <span class="service-num">02</span>
+              </div>
+              <h3 class="text-h4">Social Media Design</h3>
+              <p>Scroll-stopping posts, ad creatives and campaign visuals engineered for engagement and recall.</p>
+              <ul class="service-list"><li>Instagram &amp; Facebook posts</li><li>Ad creatives</li><li>Campaign kits</li></ul>
+            </article>
+
+            <article class="neo-card service-card reveal" style="--d:.12s">
+              <div class="service-top">
+                <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4" /><path d="m10 9 5 3-5 3z" /></svg></span>
+                <span class="service-num">03</span>
+              </div>
+              <h3 class="text-h4">YouTube Thumbnails</h3>
+              <p>High-CTR thumbnails that demand the click — bold type, clean focus and audience-first composition.</p>
+              <ul class="service-list"><li>Thumbnail design</li><li>Channel art</li><li>A/B variations</li></ul>
+            </article>
+
+            <article class="neo-card service-card reveal">
+              <div class="service-top">
+                <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z" /><path d="m3 8 9 5 9-5" /><path d="M12 13v8" /></svg></span>
+                <span class="service-num">04</span>
+              </div>
+              <h3 class="text-h4">Packaging Design</h3>
+              <p>Packaging that stands out on shelves and screens — premium aesthetics with clear communication.</p>
+              <ul class="service-list"><li>Labels &amp; box wraps</li><li>Pouches</li><li>Product mockups</li></ul>
+            </article>
+
+            <article class="neo-card service-card reveal" style="--d:.06s">
+              <div class="service-top">
+                <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M3 9h18" /><path d="M9 21V9" /></svg></span>
+                <span class="service-num">05</span>
+              </div>
+              <h3 class="text-h4">UI / UX Design</h3>
+              <p>Clean, intuitive interfaces — from app screens to web pages — balancing beauty with usability.</p>
+              <ul class="service-list"><li>Website design</li><li>App screens</li><li>WordPress builds</li></ul>
+            </article>
+
+            <article class="neo-card service-card reveal" style="--d:.12s">
+              <div class="service-top">
+                <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg></span>
+                <span class="service-num">06</span>
+              </div>
+              <h3 class="text-h4">Flyer &amp; Print Design</h3>
+              <p>Event flyers, promotional material and print-ready assets designed to grab attention anywhere.</p>
+              <ul class="service-list"><li>Event flyers</li><li>Posters &amp; banners</li><li>Print-ready files</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── CLOTHESLINE ──────────────────────────────────── -->
+      <section class="section section-alt line-section" aria-labelledby="line-title">
+        <div class="container section-head" style="margin-bottom:0">
+          <div>
+            <p class="kicker reveal">Latest work</p>
+            <h2 class="text-h1 reveal" id="line-title" style="--d:.05s">Fresh from the <span class="accent">studio</span><span class="dot">.</span></h2>
+            <p class="reveal" style="margin-top:14px;max-width:520px;--d:.1s">Recent posters and ad creatives, hung up to dry. Hover a frame for a closer look, or tap to open it.</p>
+          </div>
+          <a href="social-media-posters.html" class="link-arrow reveal">See all posters <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+        </div>
+        <div class="line-stage" id="line-stage" data-gallery="line">
+          <div class="line-canvas" id="line-canvas">
+            <svg id="line-svg" aria-hidden="true"><path id="line-path" /></svg>
+            <button type="button" class="hanger" data-cx="150" data-rest="22" data-hover="8,0,30"><span class="peg" aria-hidden="true"></span><img src="uploads/Social Media Posters/mega psd copy.jpg" alt="Mega PSD collections poster" loading="lazy" /></button>
+            <button type="button" class="hanger" data-cx="390" data-rest="9" data-hover="-6,-12,28"><span class="peg" aria-hidden="true"></span><img src="uploads/Social Media Posters/photoshop mastery ad 4 copy.jpg" alt="Photoshop mastery ad" loading="lazy" /></button>
+            <button type="button" class="hanger" data-cx="645" data-rest="-1" data-hover="6,0,28"><span class="peg" aria-hidden="true"></span><img src="uploads/Social Media Posters/skin care 2.jpg" alt="Skin care product poster" loading="lazy" /></button>
+            <button type="button" class="hanger" data-cx="900" data-rest="-10" data-hover="6,12,28"><span class="peg" aria-hidden="true"></span><img src="uploads/Social Media Posters/Free-Mockup-Site_01.jpg" alt="Free mockups promotional poster" loading="lazy" /></button>
+            <button type="button" class="hanger" data-cx="1140" data-rest="-22" data-hover="-8,0,30"><span class="peg" aria-hidden="true"></span><img src="uploads/Social Media Posters/zenx AI.jpg" alt="ZenX AI event poster" loading="lazy" /></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── TOOLKIT ──────────────────────────────────────── -->
+      <section class="section lazy-section" id="toolkit" aria-labelledby="toolkit-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker reveal">Toolkit</p>
+              <h2 class="text-h1 reveal" id="toolkit-title" style="--d:.05s">Skills &amp; <span class="accent">software</span><span class="dot">.</span></h2>
+            </div>
+            <p class="reveal" style="--d:.1s">The tools I use every day to take a brief from rough idea to a polished, ready-to-ship design.</p>
+          </div>
+
+          <div class="tools-grid">
+            <div class="tool reveal"><img src="photoshop.png" alt="" loading="lazy" /><h3>Photoshop</h3><div class="tool-meta"><span>Expert</span><b>90%</b></div><div class="bar"><span style="--p:90%"></span></div></div>
+            <div class="tool reveal" style="--d:.05s"><img src="canva.png" alt="" loading="lazy" /><h3>Canva</h3><div class="tool-meta"><span>Expert</span><b>90%</b></div><div class="bar"><span style="--p:90%"></span></div></div>
+            <div class="tool reveal" style="--d:.1s"><img src="illustrator.png" alt="" loading="lazy" /><h3>Illustrator</h3><div class="tool-meta"><span>Advanced</span><b>60%</b></div><div class="bar"><span style="--p:60%"></span></div></div>
+            <div class="tool reveal" style="--d:.15s"><img src="figma.png" alt="" loading="lazy" /><h3>Figma</h3><div class="tool-meta"><span>Advanced</span><b>60%</b></div><div class="bar"><span style="--p:60%"></span></div></div>
+            <div class="tool reveal" style="--d:.2s"><img src="wordpress.png" alt="" loading="lazy" /><h3>WordPress</h3><div class="tool-meta"><span>Advanced</span><b>60%</b></div><div class="bar"><span style="--p:60%"></span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── TESTIMONIALS ─────────────────────────────────── -->
+      <section class="section section-alt lazy-section" id="reviews" aria-labelledby="reviews-title">
+        <div class="container">
+          <h2 class="font-heading voices-title reveal" id="reviews-title">Client <span class="accent">voices.</span></h2>
+
+          <div class="voices">
+            <figure class="voice reveal">
+              <div class="voice-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+              <blockquote>“SwizzZ delivered a brand identity that completely transformed how our audience perceives us. The attention to detail exceeded every expectation.”</blockquote>
+              <figcaption class="voice-author"><span class="voice-avatar">R</span><span><span class="voice-name">Rahul Mehta</span><span class="voice-role">Founder, BoldBrand Studio</span></span></figcaption>
+            </figure>
+
+            <figure class="voice reveal" style="--d:.06s">
+              <div class="voice-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+              <blockquote>“The YouTube thumbnails SwizzZ created boosted our CTR by over 40%. Bold, clear and scroll-stopping — our channel growth has been incredible.”</blockquote>
+              <figcaption class="voice-author"><span class="voice-avatar">P</span><span><span class="voice-name">Priya Sharma</span><span class="voice-role">Content Creator, 200K+ Subscribers</span></span></figcaption>
+            </figure>
+
+            <figure class="voice reveal" style="--d:.12s">
+              <div class="voice-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+              <blockquote>“Our packaging redesign got massive positive feedback at launch. SwizzZ understood our brand DNA and turned it into a product that sells itself.”</blockquote>
+              <figcaption class="voice-author"><span class="voice-avatar">A</span><span><span class="voice-name">Arjun Kapoor</span><span class="voice-role">CEO, NaturalLeaf Co.</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- @cta-start -->
+      <section class="section" id="contact" aria-labelledby="contact-title" style="padding-bottom:0">
+        <div class="container">
+          <div class="cta-box reveal">
+            <span class="toggle-corner" aria-hidden="true"></span>
+            <p class="kicker" style="color:var(--ink)">Get in touch</p>
+            <h2 class="font-heading" id="contact-title" style="margin-top:18px">Let's create something <span class="accent">bold</span> together<span class="dot">.</span></h2>
+            <p class="text-lead">Got a brand, a launch or a channel that needs to stand out? Tell me about it — I usually reply within a day.</p>
+            <div class="cta-actions">
+              <button type="button" class="btn btn-dark" data-open-hire>
+                Start a Project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </button>
+              <a href="https://wa.me/917305290305" target="_blank" rel="noopener" class="btn btn-light">Chat on WhatsApp</a>
+            </div>
+            <a href="mailto:swizzzdzign@gmail.com" class="cta-email">swizzzdzign@gmail.com</a>
+            <div class="socials">
+              <a href="https://www.behance.net/swizzzdzign" class="social" aria-label="Behance" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 5.7c.6 0 1.1.1 1.6.2.5.1.9.3 1.3.5.3.2.6.5.8.9.2.4.3.8.3 1.3 0 .6-.1 1-.4 1.4-.3.4-.6.7-1.1.9.7.2 1.1.5 1.5 1 .3.5.5 1.1.5 1.8 0 .6-.1 1-.3 1.5-.2.4-.5.8-.8 1-.4.3-.8.5-1.3.6-.5.1-1 .2-1.5.2H2V5.7h5.8zm-.4 5c.5 0 .8-.1 1.1-.3.3-.2.4-.6.4-1 0-.3 0-.5-.1-.6-.1-.2-.2-.3-.4-.4-.2-.1-.4-.2-.6-.2H4.4v2.6h3zm.2 5.2c.2 0 .5 0 .7-.1.2-.1.4-.1.6-.2.2-.1.3-.3.4-.5.1-.2.2-.4.2-.7 0-.6-.2-1-.5-1.2-.3-.2-.7-.4-1.3-.4H4.4v3.1h3.2zm9.6-1.4c.3.3.7.4 1.2.4.4 0 .7-.1 1-.3.3-.2.4-.4.5-.6h1.9c-.3 1-.8 1.6-1.4 2.1-.6.4-1.4.6-2.3.6-.6 0-1.2-.1-1.7-.3-.5-.2-.9-.5-1.3-.9-.3-.4-.6-.8-.8-1.3-.2-.5-.3-1.1-.3-1.7 0-.6.1-1.1.3-1.6.2-.5.5-.9.8-1.3.4-.4.8-.7 1.3-.9.5-.2 1-.3 1.6-.3.7 0 1.2.1 1.7.4.5.3.9.6 1.2 1 .3.4.6.9.7 1.5.1.6.2 1.1.2 1.8h-5.7c0 .6.2 1 .5 1.3zm2.1-3.6c-.2-.2-.6-.4-1-.4-.3 0-.6.1-.8.2-.2.1-.4.2-.5.4-.1.2-.2.3-.3.5 0 .2-.1.3-.1.5h3.1c-.1-.6-.2-1-.4-1.2zM15.1 7.5h4.3v1.3h-4.3z" /></svg></a>
+              <a href="https://www.instagram.com/dzign_swizzz/" class="social" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z" /><path d="M17.5 6.5h.01" /></svg></a>
+              <a href="https://www.linkedin.com/in/suganesh-k-4877032b4/" class="social" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" /><circle cx="4" cy="4" r="2" /></svg></a>
+              <a href="https://wa.me/917305290305" class="social" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8m8.4-18.3A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.6-8.3z" /></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- @cta-end -->
+
+    </div>
   </main>
-  <!-- ------------------- FOOTER ------------------- -->
-  <footer id="footer" role="contentinfo">
-    <div class="container footer-inner">
-      <p class="footer-copy">&copy; 2026 SwizzZ. All rights reserved.</p>
-      <p class="footer-made">Crafted with <span class="heart" aria-label="love">&#9829;</span> in India</p>
+
+  <!-- @footer-start -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="logo" aria-label="SwizzZ home"><span class="mark" aria-hidden="true"></span><span>SwizzZ<span class="dot">.</span></span></a>
+          <p>Suganesh — graphic &amp; brand designer from Vellore, India. Crafting identities, social creatives and thumbnails for brands that want to be noticed.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="mailto:swizzzdzign@gmail.com">Email</a>
+          <a href="https://wa.me/917305290305" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.instagram.com/dzign_swizzz/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.behance.net/swizzzdzign" target="_blank" rel="noopener">Behance</a>
+          <a href="https://www.linkedin.com/in/suganesh-k-4877032b4/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">SwizzZ<span class="dot">.</span></div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> SwizzZ. All rights reserved.</span>
+        <span>Designed &amp; built in India</span>
+      </div>
     </div>
   </footer>
 
-
-  <!-- Hire Me Modal Popup -->
-  <div id="hire-modal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-card">
-      <button class="modal-close-btn" id="close-modal-btn" aria-label="Close Modal">&times;</button>
-
-      <div class="modal-header">
-        <h2 class="modal-title">Let's Build Something Amazing 🚀</h2>
-        <p class="modal-subtitle">Tell me about your project and I'll get back to you on WhatsApp.</p>
-      </div>
-
-      <form id="hire-form" class="modal-form" autocomplete="on">
-        <!-- Floating Label Inputs -->
-        <div class="form-group">
-          <input type="text" id="hire-name" name="name" required placeholder=" " />
-          <label for="hire-name">Full Name</label>
+  <!-- Hire modal -->
+  <div class="modal" id="hire-modal" role="dialog" aria-modal="true" aria-labelledby="hire-title" aria-hidden="true">
+    <div class="modal-card" data-lenis-prevent>
+      <button type="button" class="modal-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+      <h2 id="hire-title">Let's build something <span class="accent">great</span><span class="dot">.</span></h2>
+      <p class="modal-sub">Tell me about your project and I'll get back to you on WhatsApp.</p>
+      <form class="form" id="hire-form" autocomplete="on">
+        <div class="form-row">
+          <div class="field"><label for="hire-name">Full name</label><input type="text" id="hire-name" name="name" required /></div>
+          <div class="field"><label for="hire-phone">Phone number</label><input type="tel" id="hire-phone" name="phone" required /></div>
         </div>
-
-        <div class="form-group">
-          <input type="tel" id="hire-phone" name="phone" required placeholder=" " />
-          <label for="hire-phone">Phone Number</label>
-        </div>
-
-        <div class="form-group">
-          <input type="email" id="hire-email" name="email" placeholder=" " />
-          <label for="hire-email">Email Address (optional)</label>
-        </div>
-
-        <div class="form-group dropdown-group">
-          <select id="hire-design-type" name="design_type" required>
-            <option value="" disabled selected hidden></option>
-            <option value="Social Media Poster Design">Social Media Poster Design</option>
-            <option value="YouTube Thumbnail Design">YouTube Thumbnail Design</option>
-            <option value="Logo Design">Logo Design</option>
-            <option value="Branding & Identity">Branding & Identity</option>
-            <option value="Flyer Design">Flyer Design</option>
-            <option value="Packaging Design">Packaging Design</option>
-            <option value="UI/UX Design">UI/UX Design</option>
-            <option value="Website Design">Website Design</option>
-            <option value="WordPress Website">WordPress Website</option>
-            <option value="AI Creative Design">AI Creative Design</option>
-            <option value="Other">Other</option>
+        <div class="field"><label for="hire-email">Email (optional)</label><input type="email" id="hire-email" name="email" /></div>
+        <div class="field">
+          <label for="hire-type">Design type</label>
+          <select id="hire-type" name="design_type" required>
+            <option value="" disabled selected>Choose a service</option>
+            <option>Social Media Poster Design</option>
+            <option>YouTube Thumbnail Design</option>
+            <option>Logo Design</option>
+            <option>Branding &amp; Identity</option>
+            <option>Flyer Design</option>
+            <option>Packaging Design</option>
+            <option>UI/UX Design</option>
+            <option>Website Design</option>
+            <option>WordPress Website</option>
+            <option>AI Creative Design</option>
+            <option>Other</option>
           </select>
-          <label for="hire-design-type" class="select-label">Design Type</label>
-          <div class="select-arrow"></div>
         </div>
-
-        <div class="form-group">
-          <textarea id="hire-details" name="details" required placeholder=" " rows="4"></textarea>
-          <label for="hire-details">Project Details</label>
-          <div class="textarea-placeholder-tip">Tell me about your project, goals, timeline, references, and
-            requirements...</div>
-        </div>
-
-        <button type="submit" class="modal-submit-btn">
-          <span>Send via WhatsApp</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.09-3.232c1.548.92 3.195 1.406 4.887 1.408 5.48.002 9.937-4.45 9.94-9.927.002-2.654-1.03-5.148-2.908-7.028C16.288 3.342 13.797 2.31 11.14 2.308c-5.48 0-9.936 4.45-9.939 9.927-.001 1.77.464 3.5 1.347 5.03L1.517 21.05l3.902-1.024c1.552.847 3.298 1.29 5.074 1.292-.001 0-.001 0 0 0zm10.175-5.572c-.275-.137-1.62-.8-1.87-.893-.25-.092-.43-.137-.61.137-.18.275-.7.893-.86 1.072-.16.18-.32.2-.595.062-.275-.137-1.16-.427-2.21-1.366-.817-.728-1.37-1.627-1.53-1.9-.16-.276-.017-.424.12-.562.124-.125.275-.32.413-.48.14-.16.185-.275.275-.458.09-.183.046-.343-.023-.48-.068-.137-.61-1.474-.835-2.016-.22-.53-.44-.458-.61-.467-.156-.008-.336-.01-.516-.01-.18 0-.473.067-.72.336-.248.27-.945.924-.945 2.253s.967 2.61 1.103 2.793c.137.183 1.902 2.906 4.607 4.07.643.277 1.145.443 1.536.568.646.206 1.233.177 1.697.108.517-.077 1.62-.662 1.85-1.3.23-.637.23-1.182.162-1.3-.07-.116-.25-.183-.526-.32z" />
-          </svg>
+        <div class="field"><label for="hire-details">Project details</label><textarea id="hire-details" name="details" required placeholder="Goals, timeline, references and requirements…"></textarea></div>
+        <button type="submit" class="btn btn-coral">Send via WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
         </button>
       </form>
+      <div class="modal-foot"><span>Suganesh</span><a href="https://wa.me/917305290305" target="_blank" rel="noopener">+91 73052 90305</a></div>
+    </div>
+  </div>
 
-      <!-- Contact Info at bottom of popup -->
-      <div class="modal-footer">
-        <span class="footer-name">Suganesh</span>
-        <a href="https://wa.me/917305290305" target="_blank" class="footer-phone" rel="noopener">
-          <svg class="wa-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
-            viewBox="0 0 24 24">
-            <path
-              d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.09-3.232c1.548.92 3.195 1.406 4.887 1.408 5.48.002 9.937-4.45 9.94-9.927.002-2.654-1.03-5.148-2.908-7.028C16.288 3.342 13.797 2.31 11.14 2.308c-5.48 0-9.936 4.45-9.939 9.927-.001 1.77.464 3.5 1.347 5.03L1.517 21.05l3.902-1.024c1.552.847 3.298 1.29 5.074 1.292-.001 0-.001 0 0 0zm10.175-5.572c-.275-.137-1.62-.8-1.87-.893-.25-.092-.43-.137-.61.137-.18.275-.7.893-.86 1.072-.16.18-.32.2-.595.062-.275-.137-1.16-.427-2.21-1.366-.817-.728-1.37-1.627-1.53-1.9-.16-.276-.017-.424.12-.562.124-.125.275-.32.413-.48.14-.16.185-.275.275-.458.09-.183.046-.343-.023-.48-.068-.137-.61-1.474-.835-2.016-.22-.53-.44-.458-.61-.467-.156-.008-.336-.01-.516-.01-.18 0-.473.067-.72.336-.248.27-.945.924-.945 2.253s.967 2.61 1.103 2.793c.137.183 1.902 2.906 4.607 4.07.643.277 1.145.443 1.536.568.646.206 1.233.177 1.697.108.517-.077 1.62-.662 1.85-1.3.23-.637.23-1.182.162-1.3-.07-.116-.25-.183-.526-.32z" />
-          </svg>
-          +91 7305290305
-        </a>
+  <!-- Lightbox -->
+  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+    <button type="button" class="modal-close" data-close aria-label="Close" style="top:16px;right:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
+    <img alt="" />
+    <button type="button" class="lb-nav lb-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
+    <span class="lb-count"></span>
+  </div>
+  <!-- @footer-end -->
+
+  <!-- Project modal (packaging / flyer / UI) -->
+  <div class="modal project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" aria-hidden="true">
+    <div class="modal-card" data-lenis-prevent>
+      <button type="button" class="modal-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+      <div class="pm-img"><img alt="" /></div>
+      <div class="pm-body">
+        <p class="kicker pm-kicker"></p>
+        <h2 id="pm-title" style="margin-top:10px"></h2>
+        <div class="pm-meta">
+          <div><small>Year</small><span class="pm-year"></span></div>
+          <div><small>Client</small><span class="pm-client"></span></div>
+          <div><small>Role</small><span class="pm-role"></span></div>
+        </div>
+        <p class="pm-desc"></p>
+        <div class="pm-actions">
+          <button type="button" class="btn btn-dark" data-open-hire>Discuss a similar project</button>
+          <a href="https://www.behance.net/swizzzdzign" target="_blank" rel="noopener" class="btn btn-outline">More on Behance</a>
+        </div>
       </div>
     </div>
   </div>
 
-  <script src="main.js" defer></script>
-
-  <!-- Enhanced inline init for font face -->
-  <script>
-    // Fallback if Clash Display doesn't load
-    document.fonts.ready.then(() => {
-      document.documentElement.classList.add('fonts-loaded');
-    });
-  </script>
-
-  <!-- ── STICKY SCROLL PINNING EFFECT ── -->
-  <script>
-    (function () {
-      // Mobile skip removed as requested by user
-
-      const about = document.getElementById('about');
-      const services = document.getElementById('services');
-      const skills = document.getElementById('skills');
-      const testimonials = document.getElementById('testimonials');
-      const contact = document.getElementById('contact');
-
-      if (!about || !services) return;
-
-      // Give about a fixed height wrapper so scroll distance is preserved
-      const aboutHeight = about.offsetHeight;
-
-      // Wrap #about in a placeholder div that holds its space
-      const placeholder = document.createElement('div');
-      placeholder.id = 'about-placeholder';
-      placeholder.style.height = aboutHeight + 'px';
-      about.parentNode.insertBefore(placeholder, about);
-
-      // Move about out of flow — will be positioned fixed when in range
-      about.style.position = 'fixed';
-      about.style.top = '0';
-      about.style.left = '0';
-      about.style.width = '100%';
-      about.style.zIndex = '1';
-      about.style.background = '#070707';
-
-      // Slide sections over it with negative margin
-      [services, skills, testimonials, contact].forEach(el => {
-        if (el) el.style.marginTop = '-40px';
-      });
-
-      function onScroll() {
-        const scrollY = window.scrollY;
-        const phTop = placeholder.offsetTop;
-        const phBottom = phTop + aboutHeight;
-
-        if (scrollY < phTop) {
-          // Before about section — normal flow
-          about.style.position = 'absolute';
-          about.style.top = phTop + 'px';
-        } else if (scrollY >= phTop && scrollY < phBottom) {
-          // Inside about range — pin it
-          about.style.position = 'fixed';
-          about.style.top = '0';
-        } else {
-          // Past about — unpin and push up with content
-          about.style.position = 'absolute';
-          about.style.top = phBottom + 'px';
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll(); // init
-    })();
-  </script>
-
-  <!-- ── SERVICE CARD SCROLL ZOOM EFFECT (Desktop only) ── -->
-  <script>
-    window.addEventListener('load', function () {
-      if (window.innerWidth <= 768) return; // mobile untouched
-
-      const cards = Array.from(document.querySelectorAll('.service-card-wrapper'));
-      if (!cards.length) return;
-
-      let revealed = new Set();
-
-      const obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting && !revealed.has(entry.target)) {
-            revealed.add(entry.target);
-            const idx = cards.indexOf(entry.target);
-            // Sequential: each card 150ms after the previous
-            setTimeout(function () {
-              entry.target.classList.add('zoom-revealed');
-            }, idx * 150);
-            obs.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0,
-        rootMargin: '0px 0px -80px 0px'
-      });
-
-      cards.forEach(function (card) {
-        obs.observe(card);
-      });
-    });
-  </script>
-
-  <!-- ── TYPEWRITER EFFECT ── -->
-  <style>
-    @keyframes blink-cursor {
-
-      0%,
-      100% {
-        border-color: var(--orange);
-      }
-
-      50% {
-        border-color: transparent;
-      }
-    }
-  </style>
-  <script>
-    (function () {
-      const el = document.getElementById('hero-typewriter');
-      if (!el) return;
-
-      const roles = [
-        'Graphic Designer',
-        'Brand Designer',
-        'Social Media Designer',
-        'YouTube Thumbnail Artist',
-        'Creative Visionary',
-        'Packaging Designer'
-      ];
-
-      let roleIdx = 0, charIdx = 0, isDeleting = false;
-      const typeSpeed = 80, deleteSpeed = 45;
-      const pauseAfterType = 1800, pauseAfterDelete = 350;
-
-      function tick() {
-        const current = roles[roleIdx];
-        if (!isDeleting) {
-          charIdx++;
-          el.textContent = current.slice(0, charIdx);
-          if (charIdx === current.length) {
-            isDeleting = true;
-            setTimeout(tick, pauseAfterType);
-            return;
-          }
-          setTimeout(tick, typeSpeed);
-        } else {
-          charIdx--;
-          el.textContent = current.slice(0, charIdx);
-          if (charIdx === 0) {
-            isDeleting = false;
-            roleIdx = (roleIdx + 1) % roles.length;
-            setTimeout(tick, pauseAfterDelete);
-            return;
-          }
-          setTimeout(tick, deleteSpeed);
-        }
-      }
-
-      function startTypewriter() {
-        setTimeout(tick, 500); // small buffer after preloader gone
-      }
-
-      // Watch preloader: start typing exactly when it disappears
-      const preloader = document.getElementById('preloader');
-      if (preloader) {
-        const mo = new MutationObserver(function () {
-          if (preloader.style.display === 'none') {
-            mo.disconnect();
-            startTypewriter();
-          }
-        });
-        mo.observe(preloader, { attributes: true, attributeFilter: ['style'] });
-      } else {
-        // No preloader — start after short delay
-        setTimeout(startTypewriter, 500);
-      }
-    })();
-  </script>
-
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/site.js?v=1" defer></script>
 </body>
 
 </html>
