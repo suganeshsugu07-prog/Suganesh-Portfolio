@@ -456,6 +456,26 @@
   }
 
 
+  /* ─── Hero grid glow around the cursor ───────────────────── */
+  function initGridGlow() {
+    const hero = $('.hero');
+    if (!hero || !window.matchMedia('(hover: hover)').matches) return;
+    let frame = 0, x = 0, y = 0;
+    const apply = () => {
+      frame = 0;
+      hero.style.setProperty('--gx', x + 'px');
+      hero.style.setProperty('--gy', y + 'px');
+    };
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      x = e.clientX - r.left;
+      y = e.clientY - r.top;
+      hero.classList.add('is-glow');
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    hero.addEventListener('pointerleave', () => hero.classList.remove('is-glow'));
+  }
+
   /* ─── Draggable hero pills ───────────────────────────────── */
   function initPills() {
     let z = 21;
@@ -501,6 +521,7 @@
     initClothesline();
     initSpotlight();
     initPills();
+    initGridGlow();
     initModals();
     initHire();
     initProjects();

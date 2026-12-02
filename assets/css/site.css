@@ -374,6 +374,42 @@ ul { list-style: none; }
   isolation: isolate;
 }
 
+/* Fine white grid behind the hero */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 40%, #000 40%, transparent 100%);
+}
+
+/* Brighter grid that follows the cursor */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  -webkit-mask-image: radial-gradient(circle 220px at var(--gx, 50%) var(--gy, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 220px at var(--gx, 50%) var(--gy, 50%), #000 0%, transparent 100%);
+}
+.hero.is-glow::after { opacity: 1; }
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
