@@ -426,6 +426,35 @@
     }, { passive: true });
   }
 
+
+  /* ─── Profile colour spotlight ───────────────────────────── */
+  function initSpotlight() {
+    const arch = $('#arch');
+    if (!arch) return;
+    let rect = null;
+    let frame = 0;
+    let px = 0, py = 0;
+    const apply = () => {
+      frame = 0;
+      arch.style.setProperty('--mx', px + 'px');
+      arch.style.setProperty('--my', py + 'px');
+    };
+    const move = (x, y) => {
+      if (!rect) rect = arch.getBoundingClientRect();
+      px = x - rect.left;
+      py = y - rect.top;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    const enter = (x, y) => { rect = arch.getBoundingClientRect(); move(x, y); arch.classList.add('is-spot'); };
+    const leave = () => { arch.classList.remove('is-spot'); rect = null; };
+
+    arch.addEventListener('pointerenter', (e) => enter(e.clientX, e.clientY));
+    arch.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
+    arch.addEventListener('pointerleave', leave);
+    arch.addEventListener('pointercancel', leave);
+    window.addEventListener('scroll', () => { rect = null; }, { passive: true });
+  }
+
   /* ─── Misc ────────────────────────────────────────────────── */
   function initYear() {
     $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -438,6 +467,7 @@
     initReveal();
     initBand();
     initClothesline();
+    initSpotlight();
     initModals();
     initHire();
     initProjects();
