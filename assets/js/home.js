@@ -1,4 +1,4 @@
-/* Homepage only: the 3D work carousel and the sticky websites wheel.
+/* Homepage only: the 3D work carousel, the sticky websites wheel and the client voices.
    Loaded before site.js so the carousel's cloned cards get the normal click handlers. */
 (function () {
   'use strict';
@@ -66,7 +66,7 @@
     ring.after(caption);
 
     let pos = 0;          // which card is in the centre (fractional while moving)
-    let target = null;    // card to settle on after a drag, click or key press
+    let target = null;    // card to settle on after a drag or key press
     let shown = -1;
     let width = 0;
     let drag = null;
@@ -155,15 +155,27 @@
     window.addEventListener('pointerup', drop);
     window.addEventListener('pointercancel', drop);
 
-    // A drag never opens a card; clicking a side card brings it to the front first
+    const badge = document.createElement('div');
+    badge.className = 'open-badge';
+    badge.textContent = 'OPEN';
+    badge.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(badge);
+    const showBadge = (on) => {
+      badge.classList.toggle('is-on', on);
+      ring.classList.toggle('is-over', on);
+    };
+    ring.addEventListener('pointermove', (e) => {
+      badge.style.translate = `${e.clientX}px ${e.clientY}px`;
+      showBadge(Boolean((drag && moved) || e.target.closest('.work-card')));
+    });
+    ring.addEventListener('pointerleave', () => showBadge(false));
+
+    // A drag never opens a card
     ring.addEventListener('click', (e) => {
-      const i = cards.indexOf(e.target.closest('.work-card'));
-      const side = i >= 0 && Math.abs(offset(i)) > 0.5;
-      if (moved || side) {
+      if (moved) {
         e.preventDefault();
         e.stopPropagation();
-        if (side && !moved) goTo(i);
-      }
+      } else showBadge(false);
       moved = false;
     }, true);
 
@@ -259,6 +271,78 @@
     });
   }
 
+  /* ─── Client voices ──────────────────────────────────────── */
+  function initVoices() {
+    const box = document.querySelector('.voices');
+    if (!box) return;
+    const originals = [...box.children];
+    const n = originals.length;
+    // Three rounds of the reviews keep both sides full; each round shows other work
+    for (let round = 1; round < 3; round++) {
+      originals.forEach((v) => {
+        const copy = v.cloneNode(true);
+        copy.querySelector('img').src = v.dataset.imgs.split('|')[round];
+        box.appendChild(copy);
+      });
+    }
+    const slides = [...box.children];
+    const total = slides.length;
+    slides.forEach((v) => v.insertAdjacentHTML('beforeend',
+      '<svg class="voice-link" viewBox="-3 0 28 156" aria-hidden="true"><path d="M-3,0 L0,0 C0,36 3.5,55 11,55 C18.5,55 22,36 22,0 L25,0 L25,156 L22,156 C22,120 18.5,101 11,101 C3.5,101 0,120 0,156 L-3,156 Z"/></svg>'));
+    const dots = [...document.querySelectorAll('.voices-dots i')];
+    const section = box.closest('section');
+    let cur = 0;
+    let timer = 0;
+    let visible = false;
+    let paused = false;
+
+    const offset = (i) => {
+      const d = (((i - cur) % total) + total) % total;
+      return d > total / 2 ? d - total : d;
+    };
+    const plan = () => {
+      clearTimeout(timer);
+      if (visible && !paused && !calm) timer = setTimeout(() => go(1), 5000);
+    };
+    function draw() {
+      slides.forEach((v, i) => {
+        const o = clamp(offset(i), -3, 3);
+        v.dataset.o = o;
+        v.setAttribute('aria-hidden', o !== 0);
+      });
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === cur % n));
+    }
+    function go(step) {
+      cur = (cur + step + total) % total;
+      draw();
+      plan();
+    }
+    draw();
+    box.classList.add('is-live');
+
+    slides.forEach((v, i) => v.addEventListener('click', () => { if (offset(i) && !swiped) go(offset(i)); }));
+    section.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.step)));
+
+    let x0 = null;
+    let swiped = false;
+    box.addEventListener('pointerdown', (e) => { x0 = e.clientX; swiped = false; });
+    window.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? 1 : -1); }
+    });
+    window.addEventListener('pointercancel', () => { x0 = null; });
+
+    const hold = (on) => () => { paused = on; plan(); };
+    box.addEventListener('mouseenter', hold(true));
+    box.addEventListener('mouseleave', hold(false));
+    section.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold(true)(); });
+    section.addEventListener('focusout', hold(false));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; plan(); }, { threshold: 0.3 }).observe(box);
+  }
+
   initRing();
   initWheel();
+  initVoices();
 })();
