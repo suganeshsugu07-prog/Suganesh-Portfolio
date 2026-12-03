@@ -345,6 +345,18 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; plan(); }, { threshold: 0.3 }).observe(box);
   }
 
+  /* The hero's plus signs drift with the mouse */
+  function initPlus() {
+    const hero = document.querySelector('.hero');
+    if (!hero || calm) return;
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      hero.style.setProperty('--px', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+      hero.style.setProperty('--py', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+    });
+  }
+
+  initPlus();
   initRing();
   initWheel();
   initVoices();

@@ -1744,3 +1744,48 @@ a, button, select, summary, label[for], [role="button"] { cursor: var(--cursor-h
   .web-all { display: none; }
   .js .web-wheel { --inset: 4.6em; --radius: 10.5em; font-size: 1.3125rem; }
 }
+
+/* ─── Floating plus signs in the hero ─────────────────────── */
+.plus {
+  position: absolute;
+  z-index: -1;
+  width: clamp(13rem, 19vw, 20rem);
+  pointer-events: none;
+  translate: calc(var(--px, 0) * var(--move)) calc(var(--py, 0) * var(--move));
+  transition: translate 0.9s var(--ease-out);
+}
+.plus img { width: 100%; height: auto; animation: plus-float 9s ease-in-out infinite alternate; }
+.plus-a { --move: -2.25rem; top: 17%; right: -3.5vw; }
+.plus-b { --move: 3.5rem; bottom: 12%; left: -4.5vw; width: clamp(11rem, 16vw, 17rem); filter: blur(5px); }
+.plus-b img { animation-duration: 12s; animation-direction: alternate-reverse; }
+@keyframes plus-float {
+  from { transform: translateY(-0.875rem) rotate(-9deg); }
+  to { transform: translateY(0.875rem) rotate(13deg); }
+}
+@media (max-width: 767px) {
+  .plus { width: 6rem; }
+  .plus-a { top: 4.75rem; right: -2.5rem; }
+  .plus-b { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .plus img { animation: none; } }
+
+/* ─── Soft stars scattered behind the sections ────────────── */
+.has-stars { position: relative; isolation: isolate; }
+.star {
+  position: absolute;
+  z-index: -1;
+  width: var(--s);
+  height: var(--s);
+  background: var(--c);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 736 736'%3E%3Cpath d='M368 0v736M0 368h736M108 108l520 520M628 108 108 628' stroke='%23000' stroke-width='53'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 736 736'%3E%3Cpath d='M368 0v736M0 368h736M108 108l520 520M628 108 108 628' stroke='%23000' stroke-width='53'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: star-spin 28s linear infinite;
+}
+@keyframes star-spin { to { transform: rotate(360deg); } }
+@media (max-width: 767px) {
+  .star { inset: 1.75rem 1.25rem auto auto !important; width: 2.5rem; height: 2.5rem; }
+  .star ~ .star { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .star { animation: none; } }
