@@ -164,10 +164,13 @@
       badge.classList.toggle('is-on', on);
       ring.classList.toggle('is-over', on);
     };
-    ring.addEventListener('pointermove', (e) => {
+    const follow = (e) => {
+      if (e.pointerType === 'touch') return;
       badge.style.translate = `${e.clientX}px ${e.clientY}px`;
       showBadge(Boolean((drag && moved) || e.target.closest('.work-card')));
-    });
+    };
+    ring.addEventListener('pointermove', follow);
+    ring.addEventListener('pointerover', follow); // cards that slide or scroll under a still mouse
     ring.addEventListener('pointerleave', () => showBadge(false));
 
     // A drag never opens a card
