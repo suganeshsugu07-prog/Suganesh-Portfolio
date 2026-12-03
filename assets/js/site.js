@@ -334,26 +334,12 @@
 
   /* Project modal */
   const PROJECTS = {
-    packaging: {
-      kicker: 'Packaging',
-      title: 'Packaging Design',
-      img: 'THumbnail/thumb_packaging.jpg',
-      year: '2024', client: 'Product Brands', role: 'Packaging Designer',
-      desc: 'Custom product labels, box wraps and packaging systems that command shelf presence — clear hierarchy, premium finishes and a memorable unboxing experience.',
-    },
     flyer: {
       kicker: 'Print Design',
       title: 'Flyer Design',
       img: 'THumbnail/thumb_flyer.jpg',
       year: '2024', client: 'Events & Businesses', role: 'Graphic Designer',
       desc: 'Print and digital flyers for events, promotions and business announcements. Bold hierarchy and confident composition that grabs attention in a single glance.',
-    },
-    uiux: {
-      kicker: 'UI / UX',
-      title: 'UI / UX Design',
-      img: 'THumbnail/thumb_uiux.jpg',
-      year: '2024', client: 'Tech Start-ups', role: 'UI/UX Designer',
-      desc: 'User-centred, responsive web and app interfaces with clean layouts, intuitive navigation and a consistent visual language — designed to look great and convert.',
     },
   };
 
@@ -406,13 +392,21 @@
       if (!group) return;
       const trigger = e.target.closest('button, a');
       if (!trigger || !group.contains(trigger)) return;
-      const img = trigger.querySelector('img');
-      if (!img) return;
+      const img = trigger.querySelector('img:not([data-lb-skip])');
+      if (!img && !trigger.hasAttribute('data-lb-open')) return;
       e.preventDefault();
-      const imgs = $$('img', group);
+      const imgs = $$('img', group).filter((im) => !im.hasAttribute('data-lb-skip'));
+      if (!imgs.length) return;
       lbItems = imgs.map((im) => ({ src: im.currentSrc || im.src, alt: im.alt }));
+      // Website showcases carry their live URL so the lightbox can link out
+      const link = $('.lb-link', lightbox);
+      if (link) {
+        const url = group.dataset.siteUrl;
+        link.hidden = !url;
+        if (url) link.href = url;
+      }
       openModal(lightbox);
-      lbShow(imgs.indexOf(img));
+      lbShow(img ? imgs.indexOf(img) : 0);
     });
 
     // Swipe on touch devices
