@@ -54,8 +54,6 @@
 /* ─── Reset ───────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Sizes are in rem, so this one line scales the whole design up on big screens */
-html { font-size: max(100%, min(1.04vw, 2.15vh, 26px)); }
 html {
   -webkit-text-size-adjust: 100%;
   scrollbar-gutter: stable;
@@ -1686,7 +1684,7 @@ a, button, select, summary, label[for], [role="button"] { cursor: var(--cursor-h
 .js .web-stick { position: sticky; top: 0; height: 100svh; padding: calc(var(--header-h) + 1.25rem) 0 1.25rem; overflow: hidden; }
 .web-grid { height: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; }
 .web-left .text-h1 { margin-top: 0.75rem; max-width: 38.75rem; font-size: min(4.4vw, 7.2vh, 3.6rem); }
-.web-left .site-laptop { width: min(100%, calc((100svh - 25rem) * 1.367)); margin-top: 1.375rem; cursor: var(--cursor-hand); }
+.web-left .site-laptop { width: min(100%, calc((100svh - 21.875rem) * 1.367)); margin-top: 1.375rem; cursor: var(--cursor-hand); }
 .web-left .site-screen img { position: absolute; inset: 0 0 auto; opacity: 0; transition: opacity 0.45s ease; animation-play-state: paused; }
 .web-left .site-screen img.is-active { opacity: 1; animation-play-state: running; }
 .web-all { margin-top: 0.625rem; }
