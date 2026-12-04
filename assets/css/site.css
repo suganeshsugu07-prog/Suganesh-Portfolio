@@ -1139,7 +1139,8 @@ ul { list-style: none; }
   margin-top: clamp(5rem, 10vw, 8.125rem);
   border-radius: clamp(2rem, 6vw, 4.5rem) clamp(2rem, 6vw, 4.5rem) 0 0;
 }
-.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+/* Connect starts under the header's Hire Me button, Explore under Services */
+.footer-top { display: grid; grid-template-columns: 1fr 24.6rem 6.7rem; gap: 2.5rem; }
 .footer-brand .logo { color: #fff; font-size: 1.875rem; }
 .footer-brand p { margin-top: 1rem; max-width: 21.25rem; font-size: 0.9375rem; line-height: 1.65; }
 .footer-col h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); margin-bottom: 1rem; }
